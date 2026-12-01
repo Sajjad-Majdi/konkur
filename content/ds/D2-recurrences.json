@@ -9,6 +9,22 @@
     "repeat": "۵ از ۵",
     "hours": 2
   },
+  "video": [
+    {
+      "id": "SLsHKh_OUEM",
+      "title": "Master's Theorem EXPLAINED",
+      "channel": "ByteQuest",
+      "lang": "en",
+      "duration": "7:19"
+    },
+    {
+      "id": "sLNPd_nPGIc",
+      "title": "Solved Recurrence Tree Method",
+      "channel": "John Bowers",
+      "lang": "en",
+      "duration": "6:30"
+    }
+  ],
   "review": [
     {
       "type": "text",

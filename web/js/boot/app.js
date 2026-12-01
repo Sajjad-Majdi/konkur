@@ -145,6 +145,7 @@ D.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'method-sheet': { const pid = solveCtx(r).pid; if (pid) openSheet(methodCard(PAT[pid], 'in-sheet')); break; }
     case 'goto': goto(a.dataset.sec); try { history.replaceState(null, '', `#/p/${r.pid}/${a.dataset.sec}`); } catch (x) { } break;
+    case 'vid-play': if (!navigator.onLine) { toast(`${ic('wifioff')}اینترنت وصل نیست و ویدیو پخش نمی‌شود`); break; } UI.vid = v; render(); break;
     case 'collapse': if (S.rv[r.pid]) delete S.rv[r.pid]; else S.rv[r.pid] = 1; save(); render(); break;
     case 'read-done': S.rd[r.pid] = 1; save(); render(); goto('ex'); break;
     case 'ex-done': S.exd[r.pid] = 1; S.rd[r.pid] = 1; save(); render(); goto('pr'); break;

@@ -9,6 +9,22 @@
     "repeat": "۳ از ۵",
     "hours": 1.5
   },
+  "video": [
+    {
+      "id": "pAU21g-jBiE",
+      "title": "Heaps in 6 minutes — Methods",
+      "channel": "Michael Sambol",
+      "lang": "en",
+      "duration": "5:56"
+    },
+    {
+      "id": "MiyLo8adrWw",
+      "title": "Linear Time BuildHeap",
+      "channel": "Algorithms with Attitude",
+      "lang": "en",
+      "duration": "5:20"
+    }
+  ],
   "review": [
     {
       "type": "text",

@@ -9,6 +9,22 @@
     "repeat": "۵ از ۵",
     "hours": 2.5
   },
+  "video": [
+    {
+      "id": "_e64FiDWvqs",
+      "title": "Constraint Satisfaction: introduction",
+      "channel": "John Levine",
+      "lang": "en",
+      "duration": "7:03"
+    },
+    {
+      "id": "4cCS8rrYT14",
+      "title": "Constraint Satisfaction: the AC-3 algorithm",
+      "channel": "John Levine",
+      "lang": "en",
+      "duration": "8:42"
+    }
+  ],
   "review": [
     {
       "type": "text",

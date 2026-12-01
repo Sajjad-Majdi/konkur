@@ -9,6 +9,29 @@
     "repeat": "۴ از ۵",
     "hours": 1
   },
+  "video": [
+    {
+      "id": "oSdPmxRCWws",
+      "title": "Hill Climbing Algorithm & Artificial Intelligence - Computerphile",
+      "channel": "Computerphile",
+      "lang": "en",
+      "duration": "7:20"
+    },
+    {
+      "id": "FyyVbuLZav8",
+      "title": "Simulated Annealing Explained By Solving Sudoku - Artificial Intelligence",
+      "channel": "Challenging Luck",
+      "lang": "en",
+      "duration": "6:59"
+    },
+    {
+      "id": "-kpcAa-qKwY",
+      "title": "Genetic algorithms explained in 6 minutes (...and 28 seconds)",
+      "channel": "The Programming Piglet",
+      "lang": "en",
+      "duration": "6:28"
+    }
+  ],
   "review": [
     {
       "type": "text",

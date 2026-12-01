@@ -9,6 +9,22 @@
     "repeat": "۴ از ۶",
     "hours": 1
   },
+  "video": [
+    {
+      "id": "UoFrOT7T7ns",
+      "title": "Closure properties of Regular Languages || Regular Sets || TOC || FLAT || Theory of Computation",
+      "channel": "Sudhakar Atchala",
+      "lang": "en",
+      "duration": "8:25"
+    },
+    {
+      "id": "XEhUMkmVMGs",
+      "title": "Closure properties of Context Free Languages || CFG || TOC || FLAT || Theory of Computation",
+      "channel": "Sudhakar Atchala",
+      "lang": "en",
+      "duration": "7:29"
+    }
+  ],
   "review": [
     {
       "type": "text",

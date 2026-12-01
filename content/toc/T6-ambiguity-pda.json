@@ -9,6 +9,22 @@
     "repeat": "۳ از ۶",
     "hours": 1.5
   },
+  "video": [
+    {
+      "id": "wQjppolFdas",
+      "title": "Ambiguous Grammar",
+      "channel": "Neso Academy",
+      "lang": "en",
+      "duration": "5:44"
+    },
+    {
+      "id": "4ejIAmp_Atw",
+      "title": "Pushdown Automata (Introduction)",
+      "channel": "Neso Academy",
+      "lang": "en",
+      "duration": "7:07"
+    }
+  ],
   "review": [
     {
       "type": "text",

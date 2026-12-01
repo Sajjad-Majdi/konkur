@@ -63,6 +63,7 @@ def runtime_data(A, img_url):
         if p.get('table'): r['tbl'] = p['table']
         if p.get('tool'): r['w'] = p['tool']
         if p.get('rank'): r['rank'] = p['rank']
+        if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
         pats.append(r)
@@ -239,6 +240,8 @@ def main():
     if errs:
         print('ERRORS'); [print(' ', e) for e in errs]; sys.exit(1)
     links = [A['reg']['exam']['registration']['url']] if A['reg']['exam'].get('registration', {}).get('url') else []
+    # YouTube videos load only when the user presses play (or opens the link); nothing loads with the page
+    links += ['https://www.youtube-nocookie.com/embed/', 'https://www.youtube.com/watch?v=']
 
     # ---- single offline file ----
     def data_uri(src):

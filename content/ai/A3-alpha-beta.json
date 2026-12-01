@@ -9,6 +9,15 @@
     "repeat": "۳ از ۵",
     "hours": 1.5
   },
+  "video": [
+    {
+      "id": "zp3VMe0Jpf8",
+      "title": "Minimax with Alpha Beta Pruning",
+      "channel": "John Levine",
+      "lang": "en",
+      "duration": "13:43"
+    }
+  ],
   "review": [
     {
       "type": "text",

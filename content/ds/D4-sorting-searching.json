@@ -9,6 +9,22 @@
     "repeat": "۵ از ۵",
     "hours": 3
   },
+  "video": [
+    {
+      "id": "es2T6KY45cA",
+      "title": "Merge Sort vs Quick Sort",
+      "channel": "udiprod",
+      "lang": "en",
+      "duration": "5:34"
+    },
+    {
+      "id": "sKoSuv3c0KM",
+      "title": "Why you can't sort faster than O(n log n)",
+      "channel": "state space",
+      "lang": "en",
+      "duration": "4:44"
+    }
+  ],
   "review": [
     {
       "type": "text",

@@ -9,6 +9,22 @@
     "repeat": "۶ از ۷",
     "hours": 3
   },
+  "video": [
+    {
+      "id": "_QcX99B-zbU",
+      "title": "Shortest Remaining Time First(SRTF) Scheduling Algorithm with Example | Operating System",
+      "channel": "Jenny's Lectures CS IT",
+      "lang": "en",
+      "duration": "15:16"
+    },
+    {
+      "id": "aWlQYllBZDs",
+      "title": "Round Robin Algorithm Tutorial (CPU Scheduling)",
+      "channel": "ouchouchbaby",
+      "lang": "en",
+      "duration": "4:23"
+    }
+  ],
   "review": [
     {
       "type": "text",

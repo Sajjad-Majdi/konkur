@@ -9,6 +9,29 @@
     "repeat": "۵ سوال در ۱۴۰۵",
     "hours": 2
   },
+  "video": [
+    {
+      "id": "bvrhcsQHRNo",
+      "title": "AI Agents And Environments | Types Of AI Agents | AI Agents Examples | Simplilearn",
+      "channel": "Simplilearn",
+      "lang": "en",
+      "duration": "5:52"
+    },
+    {
+      "id": "ZVR2Way4nwQ",
+      "title": "Decision Tree Classification Clearly Explained!",
+      "channel": "Normalized Nerd",
+      "lang": "en",
+      "duration": "10:33"
+    },
+    {
+      "id": "Ip6RIHwi21c",
+      "title": "Perceptrons: The First Trainable Neural Networks | Teaching Computers to Learn, Part 3",
+      "channel": "Spanning Tree",
+      "lang": "en",
+      "duration": "12:24"
+    }
+  ],
   "review": [
     {
       "type": "text",

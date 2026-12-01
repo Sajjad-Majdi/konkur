@@ -9,6 +9,36 @@
     "repeat": "۴ از ۵",
     "hours": 2.5
   },
+  "video": [
+    {
+      "id": "EFg3u_E6eHU",
+      "title": "How Dijkstra's Algorithm Works",
+      "channel": "Spanning Tree",
+      "lang": "en",
+      "duration": "8:31"
+    },
+    {
+      "id": "Yldkh0aOEcg",
+      "title": "How Do You Calculate a Minimum Spanning Tree?",
+      "channel": "Spanning Tree",
+      "lang": "en",
+      "duration": "11:12"
+    },
+    {
+      "id": "pcKY4hjDrxk",
+      "title": "5.1 Graph Traversals - BFS & DFS -Breadth First Search and Depth First Search",
+      "channel": "Abdul Bari",
+      "lang": "en",
+      "duration": "18:31"
+    },
+    {
+      "id": "eL-KzMXSXXI",
+      "title": "Topological Sort Algorithm | Graph Theory",
+      "channel": "WilliamFiset",
+      "lang": "en",
+      "duration": "14:09"
+    }
+  ],
   "review": [
     {
       "type": "text",

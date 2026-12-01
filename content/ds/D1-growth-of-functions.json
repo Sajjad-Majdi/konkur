@@ -9,6 +9,15 @@
     "repeat": "۳ از ۵",
     "hours": 1.5
   },
+  "video": [
+    {
+      "id": "u8AprTUkJjM",
+      "title": "Analyzing algorithms in 7 minutes — Asymptotic Notation",
+      "channel": "Michael Sambol",
+      "lang": "en",
+      "duration": "7:10"
+    }
+  ],
   "review": [
     {
       "type": "text",

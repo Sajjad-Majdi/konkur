@@ -9,6 +9,29 @@
     "repeat": "۴ از ۷",
     "hours": 2
   },
+  "video": [
+    {
+      "id": "Prp9Ji8QJnM",
+      "title": "translation lookaside buffer in operating system | TLB in os",
+      "channel": "Sudhakar Atchala",
+      "lang": "en",
+      "duration": "6:50"
+    },
+    {
+      "id": "4BWRBqIyE48",
+      "title": "How to Calculate Effective Memory Access Time?",
+      "channel": "CSE Gate Preparation Lessons",
+      "lang": "en",
+      "duration": "8:34"
+    },
+    {
+      "id": "u5obgqo4rZ8",
+      "title": "FIFO vs Optimal vs LRU Page Replacement Algorithms Comparison",
+      "channel": "Simple Snippets",
+      "lang": "en",
+      "duration": "16:37"
+    }
+  ],
   "review": [
     {
       "type": "text",

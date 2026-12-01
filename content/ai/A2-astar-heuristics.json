@@ -9,6 +9,22 @@
     "repeat": "۵ از ۵",
     "hours": 1.5
   },
+  "video": [
+    {
+      "id": "6TsL96NAZCo",
+      "title": "A* Search",
+      "channel": "John Levine",
+      "lang": "en",
+      "duration": "12:32"
+    },
+    {
+      "id": "kAsVvS02T_U",
+      "title": "Monotone/Consistent Heuristics for A*",
+      "channel": "Nathan Sprague",
+      "lang": "en",
+      "duration": "6:32"
+    }
+  ],
   "review": [
     {
       "type": "text",

@@ -9,6 +9,29 @@
     "repeat": "۴ از ۵",
     "hours": 3
   },
+  "video": [
+    {
+      "id": "PW9vadATxW8",
+      "title": "5. Knowledge Base Prove Inference resolution refutation Propositional Logic Artificial Intelligence",
+      "channel": "Mahesh Huddar",
+      "lang": "en",
+      "duration": "5:56"
+    },
+    {
+      "id": "nEEyPdYxBFY",
+      "title": "14 Proof by Resolution First Order Logic Solved Example Artificial Intelligence Mahesh Huddar Part 1",
+      "channel": "Mahesh Huddar",
+      "lang": "en",
+      "duration": "9:08"
+    },
+    {
+      "id": "hEZjPZ-Ze0A",
+      "title": "1.  Bayesian Belief Network | BBN | Solved Numerical Example | Burglar Alarm System by Mahesh Huddar",
+      "channel": "Mahesh Huddar",
+      "lang": "en",
+      "duration": "11:16"
+    }
+  ],
   "review": [
     {
       "type": "text",

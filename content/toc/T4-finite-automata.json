@@ -9,6 +9,22 @@
     "repeat": "۳ از ۶",
     "hours": 2
   },
+  "video": [
+    {
+      "id": "Dx2RJ2DXRYs",
+      "title": "Myhill Nerode Theorem - Table Filling Method (Example)",
+      "channel": "Neso Academy",
+      "lang": "en",
+      "duration": "15:05"
+    },
+    {
+      "id": "UiXkJUTkp44",
+      "title": "Myhill Nerode Theorem - Table Filling Method",
+      "channel": "Neso Academy",
+      "lang": "en",
+      "duration": "19:40"
+    }
+  ],
   "review": [
     {
       "type": "text",

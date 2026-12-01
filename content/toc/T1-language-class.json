@@ -9,6 +9,22 @@
     "repeat": "۵ از ۶",
     "hours": 2
   },
+  "video": [
+    {
+      "id": "dikEDuepOtI",
+      "title": "Pumping Lemma (For Regular Languages)",
+      "channel": "Neso Academy",
+      "lang": "en",
+      "duration": "8:08"
+    },
+    {
+      "id": "b4ThUo3epeA",
+      "title": "Chomsky hierarchy of languages || Types of languages || TOC || FLAT || Theory of Computation",
+      "channel": "Sudhakar Atchala",
+      "lang": "en",
+      "duration": "8:13"
+    }
+  ],
   "review": [
     {
       "type": "text",
