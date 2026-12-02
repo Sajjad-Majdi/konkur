@@ -9,22 +9,6 @@
     "repeat": "۵ از ۷",
     "hours": 2
   },
-  "video": [
-    {
-      "id": "Z4kSOv49GNc",
-      "title": "Virtual Memory: 12 Multi-level Page Tables",
-      "channel": "David Black-Schaffer",
-      "lang": "en",
-      "duration": "7:27"
-    },
-    {
-      "id": "Bsn_fMbkhFk",
-      "title": "Paging Formulas | Address Bits & Page Table Calculations | Operating Systems",
-      "channel": "Himanshu Kaushik",
-      "lang": "en",
-      "duration": "8:34"
-    }
-  ],
   "review": [
     {
       "type": "text",

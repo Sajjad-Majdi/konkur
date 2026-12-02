@@ -27,19 +27,20 @@ function vSide(r) {
     <div class="side-foot">${r.name === 'exam' ? '' : cdChip()}<a class="side-tips tap ${r.name === 'exam' ? 'on' : ''}" href="#/exam">${ic('flag', 's')}راهکارهای جلسه کنکور</a></div>`;
 }
 function vPill(r) {
-  const crs = ['courses', 'course', 'pattern', 'solve', 'pdone', 'result'].includes(r.name);
+  const crs = ['courses', 'course', 'sheet', 'pattern', 'solve', 'pdone', 'result'].includes(r.name);
   return `<a class="tap ${r.name === 'home' || r.name === 'exam' ? 'on' : ''}" href="#/">${ic('home')}امروز</a>
     <a class="tap ${r.name === 'plan' ? 'on' : ''}" href="#/plan">${ic('cal')}برنامه</a>
     <a class="tap ${crs ? 'on' : ''}" href="#/courses">${ic('book')}درس‌ها</a>`;
 }
 
 /* ---------- router ---------- */
-const VIEWS = { plan: vPlan, home: vHome, courses: vCourses, course: vCourse, pattern: vPattern, solve: vSolve, pdone: vPdone, test: vTest, result: vResult, exam: vExam };
+const VIEWS = { plan: vPlan, home: vHome, courses: vCourses, course: vCourse, sheet: vSheet, pattern: vPattern, solve: vSolve, pdone: vPdone, test: vTest, result: vResult, exam: vExam };
 function parse() {
   const raw = location.hash.replace(/^#\/?/, '').split('?')[0], a = raw.split('/').filter(Boolean);
   if (!a.length) return { name: 'home' };
   if (a[0] === 'courses') return { name: 'courses' };
   if (a[0] === 'c' && COURSE[a[1]] && COURSE[a[1]].hasContent) return { name: 'course', cid: a[1] };
+  if (a[0] === 's' && SHEET[a[1]] && COURSE[a[1]] && COURSE[a[1]].hasContent) return { name: 'sheet', cid: a[1], sec: a[2] };
   if (a[0] === 'p' && PAT[a[1]]) {
     if (a[2] === 'q') return { name: 'solve', pid: a[1], idx: Math.max(0, +a[3] || 0) };
     if (a[2] === 'done') return { name: 'pdone', pid: a[1] };
@@ -86,6 +87,14 @@ function after(r, changed) {
     if ('IntersectionObserver' in W) {
       io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('on', 's-' + t.dataset.sec === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
       ['s-read', 's-method', 's-ex', 's-pr'].forEach(id => { const el = D.getElementById(id); if (el && el.offsetParent) io.observe(el); });
+    }
+  } else if (r.name === 'sheet') {
+    if (changed) { if (r.sec) setTimeout(() => goto(r.sec, false), 30); else scrollTo(0, 0); }
+    /* the index marks the section being read */
+    const items = $$('.shi');
+    if ('IntersectionObserver' in W) {
+      io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) items.forEach(t => t.classList.toggle('on', 's-' + t.dataset.sec === e.target.id)); }), { rootMargin: '-25% 0px -65% 0px' });
+      $$('.shs', main).forEach(el => io.observe(el));
     }
   } else if (changed) scrollTo(0, 0);
   $$('.pic img', main).forEach(im => { const ok = () => im.parentNode.classList.add('ld'); if (im.complete && im.naturalWidth) ok(); else im.addEventListener('load', ok, { once: true }); });
@@ -145,6 +154,7 @@ D.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'method-sheet': { const pid = solveCtx(r).pid; if (pid) openSheet(methodCard(PAT[pid], 'in-sheet')); break; }
     case 'goto': goto(a.dataset.sec); try { history.replaceState(null, '', `#/p/${r.pid}/${a.dataset.sec}`); } catch (x) { } break;
+    case 'sh-go': goto(a.dataset.sec); try { history.replaceState(null, '', `#/s/${r.cid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'vid-play': if (!navigator.onLine) { toast(`${ic('wifioff')}اینترنت وصل نیست و ویدیو پخش نمی‌شود`); break; } UI.vid = v; render(); break;
     case 'collapse': if (S.rv[r.pid]) delete S.rv[r.pid]; else S.rv[r.pid] = 1; save(); render(); break;
     case 'read-done': S.rd[r.pid] = 1; save(); render(); goto('ex'); break;

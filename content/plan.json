@@ -1,6 +1,47 @@
 {
  "_note": "Plan v2: every course of the 1406 exam from start to the exam. Days follow calendar dates from \"start\" (the reader can move the plan forward). A phase has \"days\" (patterns, text, tests) or \"soon\": N days for a course without content yet. AI (p1) and DS (p1b) are two phases; the 1405/1404 booklet days of section 56-75 (both courses) sit at the end of DS, after both are studied.",
  "start": "2026-11-26",
+ "hidden": {
+  "_note": "Topics left off the site because they are unlikely in the next exam (Sajjad, 2026-12-02: keep what the evidence says is most likely to come). D1 missed 1404 and 1405; ds-1404-58 is backtracking (no pattern, 1 question in 8 years).",
+  "patterns": [
+   "D1"
+  ],
+  "selftest": [
+   "ds-1402-63",
+   "ds-1404-58"
+  ]
+ },
+ "order": {
+  "_note": "Study order per course by exam value: share of 1398-1405 questions, recency, hours (Sajjad, 2026-12-02: «ترتیبشون توی سایت رو به همین ترتیب اهمیت بزار»). A1 stays first (base of A*, already done); D2 stays before D10 (divide and conquer needs recurrences). [first rank.order, ids]",
+  "ai": [
+   1,
+   [
+    "A1",
+    "A2",
+    "A5",
+    "A4",
+    "A6",
+    "A7",
+    "A3"
+   ]
+  ],
+  "ds": [
+   21,
+   [
+    "D4",
+    "D5",
+    "D6",
+    "D2",
+    "D10",
+    "D9",
+    "D3",
+    "D7",
+    "D8",
+    "D11",
+    "D1"
+   ]
+  ]
+ },
  "phases": [
   {
    "id": "p1",
@@ -13,8 +54,7 @@
     {
      "id": "d1",
      "patterns": [
-      "A1",
-      "A6"
+      "A1"
      ]
     },
     {
@@ -25,11 +65,10 @@
      "extra": "با ابزار هیوریستیک"
     },
     {
-     "id": "d4",
+     "id": "d13",
      "patterns": [
-      "A7"
-     ],
-     "extra": "و فصل‌های ۲ و ۱۹ و ۲۴ کتاب راسل"
+      "A5"
+     ]
     },
     {
      "id": "d5",
@@ -38,17 +77,24 @@
      ]
     },
     {
+     "id": "d1b",
+     "patterns": [
+      "A6"
+     ]
+    },
+    {
+     "id": "d4",
+     "patterns": [
+      "A7"
+     ],
+     "extra": "و فصل‌های ۲ و ۱۹ و ۲۴ کتاب راسل"
+    },
+    {
      "id": "d8",
      "patterns": [
       "A3"
      ],
      "extra": "با شبیه‌ساز آلفا-بتا"
-    },
-    {
-     "id": "d13",
-     "patterns": [
-      "A5"
-     ]
     },
     {
      "id": "d7",
@@ -72,33 +118,6 @@
    ],
    "days": [
     {
-     "id": "d3",
-     "patterns": [
-      "D2"
-     ],
-     "extra": "با ابزار قضیه اصلی"
-    },
-    {
-     "id": "d6",
-     "patterns": [
-      "D6"
-     ],
-     "extra": "با ماشین‌حساب هافمن"
-    },
-    {
-     "id": "d9",
-     "patterns": [
-      "D3"
-     ],
-     "extra": "با ابزار هرم"
-    },
-    {
-     "id": "d10",
-     "patterns": [
-      "D1"
-     ]
-    },
-    {
      "id": "d11",
      "patterns": [
       "D4"
@@ -108,6 +127,64 @@
      "id": "d12",
      "patterns": [
       "D5"
+     ]
+    },
+    {
+     "id": "d6",
+     "patterns": [
+      "D6"
+     ],
+     "extra": "با ماشین‌حساب هافمن"
+    },
+    {
+     "id": "d3",
+     "patterns": [
+      "D2"
+     ],
+     "extra": "با ابزار قضیه اصلی"
+    },
+    {
+     "id": "ds7",
+     "patterns": [
+      "D10"
+     ]
+    },
+    {
+     "id": "ds10",
+     "patterns": [
+      "D9"
+     ]
+    },
+    {
+     "id": "d9",
+     "patterns": [
+      "D3"
+     ],
+     "extra": "با ابزار هرم"
+    },
+    {
+     "id": "ds8",
+     "patterns": [
+      "D7"
+     ]
+    },
+    {
+     "id": "ds9",
+     "patterns": [
+      "D8"
+     ]
+    },
+    {
+     "id": "ds11",
+     "patterns": [
+      "D11"
+     ],
+     "extra": "و برگه مرور ساختمان داده"
+    },
+    {
+     "id": "d10",
+     "patterns": [
+      "D1"
      ]
     },
     {
@@ -494,38 +571,6 @@
     {
      "id": "f29",
      "text": "حل دوباره سوال‌های غلط"
-    },
-    {
-     "id": "f30",
-     "text": "آزمونک همه درس‌ها با زمان",
-     "tests": [
-      "ai",
-      "ds",
-      "toc",
-      "os"
-     ]
-    },
-    {
-     "id": "f31",
-     "text": "مرور الگوهای ضعیف"
-    },
-    {
-     "id": "f32",
-     "text": "حل دوباره سوال‌های غلط"
-    },
-    {
-     "id": "f33",
-     "text": "آزمونک همه درس‌ها با زمان",
-     "tests": [
-      "ai",
-      "ds",
-      "toc",
-      "os"
-     ]
-    },
-    {
-     "id": "f34",
-     "text": "مرور الگوهای ضعیف"
     }
    ]
   }

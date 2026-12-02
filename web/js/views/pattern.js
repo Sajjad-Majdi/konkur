@@ -20,7 +20,7 @@ function vPattern(r) {
       <div>
         <nav class="crumb"><a href="#/c/${p.c}">${esc(c.name)}</a>${ic('chl')}<span>الگوی ${fa(pos + 1)} از ${fa(list.length)}</span></nav>
         <header class="p-head"><h1>${esc(p.t)}</h1><div class="en">${esc(p.en)}</div>
-          <div class="meta"><span>${esc(p.f)}</span><span>${ic('clock', 's')}${hours(p.rank.hours)}</span></div></header>
+          <div class="meta"><span>${esc(p.f)}</span><span>${ic('clock', 's')}${hours(p.rank.hours)}</span>${sheetSecOf(p.id) ? `<a class="sh-link tap" href="#/s/${p.c}/${sheetSecOf(p.id)}">${ic('book', 's')}برگه مرور</a>` : ''}</div></header>
         <nav class="stabs" aria-label="بخش‌ها">${(p.vd || []).length ? tab('vid', ic('play', 's'), 'ویدیو', false) : ''}${tab('read', '۱', 'یادآوری', s.read)}${tab('method', ic('bolt', 's'), 'روش', false, 'mob')}${tab('ex', '۲', 'مثال حل‌شده', s.ex)}${tab('pr', '۳', `تمرین ${fa(s.ans)} از ${fa(s.tot)}`, prDone)}</nav>
 
         ${(p.vd || []).length ? `<section class="sec" id="s-vid"><div class="sec-hd"><h2>ویدیوی کوتاه</h2></div>${p.vd.map(v => UI.vid === v.id ? vidFrame(v) : vidCard(v)).join('')}</section>` : ''}

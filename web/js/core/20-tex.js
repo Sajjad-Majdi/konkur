@@ -1,8 +1,9 @@
 /* core/tex: a small TeX subset renderer; rich() turns $...$ inside text into math */
 var SYM={le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',to:'→',rightarrow:'→',Rightarrow:'⇒',models:'⊨',land:'∧',lor:'∨',sim:'¬',lnot:'¬',times:'×',cdot:'·',ldots:'…',cdots:'⋯',infty:'∞',epsilon:'ε',alpha:'α',beta:'β',theta:'θ',Theta:'Θ',Omega:'Ω',sum:'∑',int:'∫',lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',equiv:'≡','in':'∈',subseteq:'⊆',pi:'π',mid:'|',approx:'≈',star:'⋆',neg:'¬',Leftrightarrow:'⇔',iff:'⇔',prod:'∏',Delta:'Δ',omega:'ω',phi:'φ',propto:'∝',ll:'≪',
-  cup:'∪',cap:'∩',Sigma:'Σ',Gamma:'Γ',emptyset:'∅',varnothing:'∅',lambda:'λ',delta:'δ',varepsilon:'ε',notin:'∉',subset:'⊂',subsetneq:'⊊',supseteq:'⊇',vdash:'⊢',circ:'∘',aleph:'ℵ',forall:'∀',exists:'∃',langle:'⟨',rangle:'⟩'};
+  cup:'∪',cap:'∩',Sigma:'Σ',Gamma:'Γ',emptyset:'∅',varnothing:'∅',lambda:'λ',delta:'δ',varepsilon:'ε',notin:'∉',subset:'⊂',subsetneq:'⊊',supseteq:'⊇',vdash:'⊢',circ:'∘',aleph:'ℵ',forall:'∀',exists:'∃',langle:'⟨',rangle:'⟩',
+  gamma:'γ',mu:'μ',rho:'ρ',sigma:'σ',tau:'τ',vee:'∨',wedge:'∧',leftarrow:'←',Leftarrow:'⇐',leftrightarrow:'↔',supset:'⊃',ast:'∗',pm:'±',geqslant:'≥',leqslant:'≤'};
 var REL={'≤':1,'≥':1,'≠':1,'→':1,'⇒':1,'⊨':1,'≡':1,'∈':1,'⊆':1,'≈':1,'⇔':1,'∝':1,'≪':1,'∉':1,'⊂':1,'⊊':1,'⊇':1,'⊢':1};
-var FN={log:1,ln:1,max:1,min:1,sin:1,cos:1,mod:1,lim:1};
+var FN={log:1,ln:1,max:1,min:1,sin:1,cos:1,mod:1,lim:1,arg:1,deg:1,Pr:1};
 function tex(src){
   var i=0,n=src.length;
   function chr(c){

@@ -9,22 +9,6 @@
     "repeat": "۵ از ۷",
     "hours": 1.5
   },
-  "video": [
-    {
-      "id": "x9FF723STvo",
-      "title": "Lec19 Deadlock | Necessary conditions for Deadlock | Operating System",
-      "channel": "Jenny's Lectures CS IT",
-      "lang": "en",
-      "duration": "13:15"
-    },
-    {
-      "id": "2V2FfP_olaA",
-      "title": "Banker's algorithm for deadlock avoidance | An example.",
-      "channel": "Scholarly Things",
-      "lang": "en",
-      "duration": "4:31"
-    }
-  ],
   "review": [
     {
       "type": "text",

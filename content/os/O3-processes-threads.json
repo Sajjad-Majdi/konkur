@@ -9,29 +9,6 @@
     "repeat": "۶ از ۷",
     "hours": 2
   },
-  "video": [
-    {
-      "id": "OrM7nZcxXZU",
-      "title": "Process Management (Processes and Threads)",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "7:32"
-    },
-    {
-      "id": "jZ_6PXoaoxo",
-      "title": "Process State",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "8:53"
-    },
-    {
-      "id": "GB7JTXeGcs0",
-      "title": "Kernel Mode vs User Mode: Why it Matters, What You Need to Know",
-      "channel": "Dave's Garage",
-      "lang": "en",
-      "duration": "16:24"
-    }
-  ],
   "review": [
     {
       "type": "text",

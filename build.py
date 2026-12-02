@@ -56,8 +56,15 @@ def runtime_data(A, img_url):
         if o.get('figure'): r['fig'] = o['figure']
         r.update({'t': o['text'], 'o': o['options'], 's': o['steps']})
         return r
+    # plan.json "hidden": rare patterns and self-test questions kept in content/ but left off the site
+    # (Sajjad, 2026-12-01: study only the high-frequency topics). Their questions stay in Q so old
+    # saved answers and wrong-answer lists still resolve.
+    hid = A['plan'].get('hidden', {})
+    hp, hq = set(hid.get('patterns', [])), set(hid.get('selftest', []))
     Q, pats = {}, []
     for p in A['patterns']:
+        for x in p['questions']: Q[x['id']] = q(x)
+        if p['id'] in hp: continue
         r = {'id': p['id'], 'c': p['course'], 't': p['title'], 'en': p['en'], 'f': p['frequency'],
              'cue': p['cue'], 'how': p['how'], 'trap': p['trap'], 'ex': p['example'], 'pr': p['practice']}
         if p.get('table'): r['tbl'] = p['table']
@@ -67,14 +74,13 @@ def runtime_data(A, img_url):
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
         pats.append(r)
-        for x in p['questions']: Q[x['id']] = q(x)
     st = {}
     for c, s in A['selftests'].items():
         for x in s.get('questions', []): Q[x['id']] = q(x)
-        st[c] = s['ids']
+        st[c] = [i for i in s['ids'] if i not in hq]
     def day(d):
         r = {'id': d['id']}
-        if d.get('patterns'): r['p'] = d['patterns']
+        if d.get('patterns'): r['p'] = [x for x in d['patterns'] if x not in hp]
         if d.get('extra'): r['x'] = d['extra']
         if d.get('text'): r['t'] = d['text']
         if d.get('tests'): r['ts'] = d['tests']
@@ -82,10 +88,22 @@ def runtime_data(A, img_url):
     plan = {'start': A['plan']['start'], 'phases': []}
     for ph in A['plan']['phases']:
         r = {k: ph[k] for k in ('id', 'name', 'short', 'courses', 'soon', 'final') if k in ph}
-        if ph.get('days'): r['days'] = [day(d) for d in ph['days']]
+        if ph.get('days'):
+            # a day whose patterns are all hidden is dropped, so the plan gets shorter
+            r['days'] = [day(d) for d in ph['days'] if not d.get('patterns') or any(x not in hp for x in d['patterns'])]
         plan['phases'].append(r)
+    sheets = {c: {'title': s['title'], 'sections': [
+        {'id': x['id'], 'title': x['title'], 'patterns': [p for p in x.get('patterns', []) if p not in hp],
+         'blocks': [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in x['blocks']]}
+        for x in s['sections'] if not x.get('patterns') or any(p not in hp for p in x['patterns'])]}
+        for c, s in A['sheets'].items()}
+    # cheat-sheet sections follow the course study order (rank.order of their first-studied pattern)
+    rk = {p['id']: p['rank'].get('order', 999) for p in A['patterns']}
+    for s in sheets.values():
+        if all(x['patterns'] for x in s['sections']):
+            s['sections'].sort(key=lambda x: min(rk.get(p, 999) for p in x['patterns']))
     return {'site': A['site'], 'exam': A['reg']['exam'], 'groups': A['reg']['groups'], 'courses': A['courses'],
-            'patterns': pats, 'q': Q, 'selftest': st, 'plan': plan}
+            'patterns': pats, 'q': Q, 'selftest': st, 'plan': plan, 'sheets': sheets}
 
 
 def course_css(courses):
@@ -230,8 +248,28 @@ self.addEventListener('fetch',function(e){
 """
 
 
+def split_sheets(A):
+    """content/<course>/cheatsheet.json is a course cheat sheet («برگه مرور»), not a pattern: move it out of A['patterns']
+    into A['sheets'] and return its images (the docs/ copy and the inlined single file need them)"""
+    A['sheets'], imgs = {}, {}
+    for p in [p for p in A['patterns'] if os.path.basename(p['_file']) == 'cheatsheet.json']:
+        A['patterns'].remove(p)
+        A['sheets'][os.path.basename(os.path.dirname(p['_file']))] = p
+        for x in p['sections']:
+            for b in x['blocks']:
+                if b['type'] == 'img':
+                    imgs[b['src']] = os.path.getsize(os.path.join(verify.CONTENT, *b['src'].split('/')))
+    return imgs
+
+
 def main():
     A = verify.load_all()
+    # plan.json "order": study order per course by exam value (Sajjad, 2026-12-02); it overrides rank.order
+    for c, (base, ids) in {c: v for c, v in A['plan'].get('order', {}).items() if not c.startswith('_')}.items():
+        for i, pid in enumerate(ids):
+            for p in A['patterns']:
+                if p.get('id') == pid: p['rank'] = dict(p['rank'], order=base + i)
+    sheet_imgs = split_sheets(A)
     js_all = ''.join(rd(f) for f in js_sources())
     reg = verify.js_registry(js_all)
     questions, errs, warns, images = verify.check_content(A, reg)
@@ -239,6 +277,7 @@ def main():
     for w in warns: print('WARN', w)
     if errs:
         print('ERRORS'); [print(' ', e) for e in errs]; sys.exit(1)
+    images.update(sheet_imgs)
     links = [A['reg']['exam']['registration']['url']] if A['reg']['exam'].get('registration', {}).get('url') else []
     # YouTube videos load only when the user presses play (or opens the link); nothing loads with the page
     links += ['https://www.youtube-nocookie.com/embed/', 'https://www.youtube.com/watch?v=']
@@ -302,6 +341,8 @@ def main():
     print('reviews: %d of %d patterns, %d blocks (text %d, svg %d, img %d)' % (
         sum(1 for p in A['patterns'] if p.get('review')), len(A['patterns']), len(rvb),
         *(sum(1 for b in rvb if b['type'] == t) for t in ('text', 'svg', 'img'))))
+    print('cheat sheets: %s' % (', '.join('%s %d sections %d blocks' % (c, len(s['sections']), sum(len(x['blocks']) for x in s['sections']))
+                                          for c, s in A['sheets'].items()) or 'none'))
     print('review images: %d, %d KB total' % (len(images), sum(images.values()) // 1024))
     print('wrote %s (%d KB)' % (EXE, os.path.getsize(EXE) // 1024))
     print('wrote docs/ (%d files, cache kn-%s): %s' % (len(files), digest, ', '.join(sorted(files))))

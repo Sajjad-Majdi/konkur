@@ -8,6 +8,9 @@
 import glob, heapq, io, itertools, json, math, os, random, re, sys
 from fractions import Fraction as F
 from functools import lru_cache
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from verify_ds import ds_new_checks, sheet_errors  # noqa: E402  (DS D7-D11 solver checks, cheat sheet format)
+from verify_ai import ai_new_checks  # noqa: E402  (AI gap round: CSP structure, AC-3, FOL, Gibbs, restarts, alpha-beta bounds)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
@@ -346,7 +349,7 @@ def solver_checks():
         bad = [(u, v) for u in adj for v, w in adj[u] if h[u] > w + h[v]]
         return adm, bad
     ok(check(True, h2) == (True, [('D', 'B')]) and check(True, h1) == (True, []) and check(False, h2) == (True, []), '1404 Q74 heuristics')
-    return errs + toc_checks() + os_checks()
+    return errs + toc_checks() + os_checks() + ds_new_checks() + ai_new_checks()
 
 
 # ---------------- theory of languages: brute-force re-solving on short strings ----------------
@@ -755,7 +758,13 @@ def main():
     sys.path.insert(0, ROOT)
     js = ''.join(io.open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(ROOT, 'web', 'js', '**', '*.js'), recursive=True))
     A = load_all()
-    qs, errs, warns, _ = check_content(A, js_registry(js))
+    # cheat sheets («برگه مرور») live next to the patterns but are not patterns (build.py splits them the same way)
+    sheets = {}
+    for p in [p for p in A['patterns'] if os.path.basename(p['_file']) == 'cheatsheet.json']:
+        A['patterns'].remove(p); sheets[os.path.basename(os.path.dirname(p['_file']))] = p
+    reg = js_registry(js)
+    qs, errs, warns, _ = check_content(A, reg)
+    errs += sheet_errors(sheets, {p.get('id') for p in A['patterns']}, reg['fig'], REVIEW_TYPES, CONTENT)
     errs += solver_checks()
     for w in warns: print('WARN', w)
     if errs:

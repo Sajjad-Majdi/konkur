@@ -11,18 +11,11 @@
   },
   "video": [
     {
-      "id": "SLsHKh_OUEM",
-      "title": "Master's Theorem EXPLAINED",
-      "channel": "ByteQuest",
+      "id": "YYmEGgnjEMs",
+      "title": "The master theorem: intuitive explanation with diagrams",
+      "channel": "shuang",
       "lang": "en",
-      "duration": "7:19"
-    },
-    {
-      "id": "sLNPd_nPGIc",
-      "title": "Solved Recurrence Tree Method",
-      "channel": "John Bowers",
-      "lang": "en",
-      "duration": "6:30"
+      "duration": "3:53"
     }
   ],
   "review": [
@@ -58,6 +51,10 @@
     {
       "type": "text",
       "html": "<h4>رابطه‌های تفریقی</h4><p>برای $T(n)=aT(n-b)+f(n)$ با $f(n)=\\Theta(n^k)$:</p><ul><li>$a<1$، پس $\\Theta(n^k)$</li><li>$a=1$، پس $\\Theta(n^{k+1})$ (یعنی حدود $n/b$ بار $f$)</li><li>$a>1$، پس $\\Theta(a^{n/b})$</li><li>بعضی جزوه‌ها برای $a>1$ می‌نویسند $O(n^ka^{n/b})$ که فقط کران بالاست. مثلاً $2T(n-1)+n$ دقیقاً $2^{n+1}-n-2$ است یعنی $\\Theta(2^n)$</li></ul>"
+    },
+    {
+      "type": "text",
+      "html": "<h4>کران برای بازگشت خطی</h4><p>برای $f(n)=f(n-1)+2f(n-2)+f(n-3)$ حدس $f(n) \\le c^n$ با استقرا یعنی $c^3 \\ge c^2+2c+1$؛ با $c=3$ برقرار است ($27 \\ge 16$) و با $c=2$ نه ($8<9$). رشد واقعی $r^n$ است که r بزرگ‌ترین ریشه معادله مشخصه $x^3=x^2+2x+1$ یعنی حدود ۲٫۱۵ است؛ پس هر کران $a\\cdot 2^n$ دیر یا زود می‌شکند ($2^{n+1}$ از $n=12$). فیبوناچی با همین روش $\\Theta(1.618^n)$ است</p>"
     }
   ],
   "cue": [
@@ -70,7 +67,8 @@
     "ریشه در رابطه — با $n=2^m$ رابطه $T(\\sqrt n)$ تبدیل به $S(m/2)$ می‌شود",
     "جمع اندازه‌ها برابر $n$ مثل $T(\\alpha n)+T((1-\\alpha)n)+n$ ‏←‏ $\\Theta(n\\log n)$ و کمتر از $n$ ‏←‏ $\\Theta(n)$",
     "اکرا-بازی — $p$ را از $\\sum a_i b_i^{\\,p}=1$ پیدا کن و $T=\\Theta\\big(x^p(1+\\int_1^x \\frac{g(u)}{u^{p+1}}du)\\big)$",
-    "$T(n)=aT(n-b)+c$ با $a>1$ ‏←‏ $\\Theta(a^{n/b})$"
+    "$T(n)=aT(n-b)+c$ با $a>1$ ‏←‏ $\\Theta(a^{n/b})$",
+    "بازگشت خطی $f(n)=\\sum a_if(n-i)$ ← رشد $r^n$ با r بزرگ‌ترین ریشه معادله مشخصه؛ برای «بهترین کران $c^n$» کوچک‌ترین c را بگیر که $c^k \\ge \\sum a_ic^{k-i}$ و پایه‌ها را هم چک کن"
   ],
   "trap": [
     "کف و سقف مثل $\\lfloor \\sqrt n \\rfloor$ در مرتبه اثری ندارد",
@@ -80,7 +78,8 @@
   "example": "ds-1405-58",
   "practice": [
     "ds-1402-67",
-    "ds-1404-56"
+    "ds-1404-56",
+    "ds-1403-61"
   ],
   "questions": [
     {
@@ -143,6 +142,26 @@
         "انتگرال — $\\int_2^x \\frac{u^2/\\log u}{u^3}du=\\int_2^x \\frac{du}{u\\log u}=\\Theta(\\log\\log x)$",
         "$T(x)=\\Theta(x^2\\log\\log x)$ ← <b>گزینه ۳</b>",
         "میان‌بر — هر وقت $g(x)=x^p/\\log x$ باشد جواب $x^p\\log\\log x$ است"
+      ]
+    },
+    {
+      "id": "ds-1403-61",
+      "year": 1403,
+      "number": 61,
+      "src": "s",
+      "key": 2,
+      "text": "تابع بازگشتی زیر را در نظر بگیرید<pre class=\"code\">int f(int n) {\n  if (n == 0 || n == 1) return (n + 1);\n  else if (n == 2) return 4;\n  return (f(n - 1) + 2 * f(n - 2) + f(n - 3));\n}</pre>برای $n \\ge 3$ کدام گزینه بهترین کاندید برای $f(n)$ است؟",
+      "options": [
+        "$f(n) \\le 2^n$",
+        "$f(n) \\le 3^n$",
+        "$f(n) \\le 2^{n+1}$",
+        "$f(n) \\le 4^n$"
+      ],
+      "steps": [
+        "چند مقدار: $f(0..6)$ برابر ۱ و ۲ و ۴ و ۹ و ۱۹ و ۴۱ و ۸۸ است. $f(3)=9>2^3$ ← گزینه ۱ رد",
+        "استقرا برای $f(n) \\le c^n$: باید $c^{n-1}+2c^{n-2}+c^{n-3} \\le c^n$ یعنی $c^3 \\ge c^2+2c+1$. با $c=3$ داریم $27 \\ge 16$ و پایه‌ها $1 \\le 1$ و $2 \\le 3$ و $4 \\le 9$ هم درست‌اند",
+        "ریشه $x^3=x^2+2x+1$ حدود ۲٫۱۵ است پس $f(n)=\\Theta(2.15^n)$ و $2^{n+1}$ دیر یا زود شکسته می‌شود (از $n=12$)",
+        "$4^n$ هم درست است ولی سست‌تر؛ بهترین کاندید $3^n$ ← <b>گزینه ۲</b>"
       ]
     }
   ]

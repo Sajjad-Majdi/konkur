@@ -6,6 +6,7 @@ var COURSES=DATA.courses;                 /* every exam course, sorted by "order
 var LIVE=COURSES.filter(function(c){return c.hasContent;});   /* courses with pages */
 var COURSE={};COURSES.forEach(function(c){COURSE[c.id]=c;});
 var PATTERNS=DATA.patterns, Q=DATA.q, SELFTEST=DATA.selftest, PLANDATA=DATA.plan;
+var SHEET=DATA.sheets||{};               /* course cheat sheets («برگه مرور») by course id, from content/<course>/cheatsheet.json */
 var PAT={};PATTERNS.forEach(function(p){PAT[p.id]=p;});
 /* every question knows its pattern (null for self-test-only questions) and course */
 Object.keys(Q).forEach(function(id){Q[id].pat=null;Q[id].c=id.split('-')[0];});
