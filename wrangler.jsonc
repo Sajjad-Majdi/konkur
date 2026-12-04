@@ -1,6 +1,8 @@
 {
   // The site as a Cloudflare Worker with static assets (workers.dev loads in Iran; github.io does not).
+  // worker/index.js adds /api/live (voice tutor relay) and /api/draw; everything else is docs/.
   "name": "konkur",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./docs" }
+  "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/api/*"] }
 }

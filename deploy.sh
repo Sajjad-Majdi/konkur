@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 export WRANGLER_SEND_METRICS=false
 if [ "$1" = "--committed" ]; then
   tmp=$(mktemp -d)
-  git archive HEAD docs wrangler.jsonc | tar -x -C "$tmp"
+  git archive HEAD docs worker wrangler.jsonc | tar -x -C "$tmp"
   (cd "$tmp" && wrangler deploy)
   rm -rf "$tmp"
 else

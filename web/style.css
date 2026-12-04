@@ -1169,3 +1169,31 @@ pre.code{direction:ltr;text-align:left;margin:10px 0 2px;padding:10px 12px;borde
   .shs .paper table.dt th, .shs .paper table.dt td { white-space: normal; padding: 6px 7px; font-size: 12.5px; }
   .shs .paper .dt td.w, .shs .paper .dt th.w { min-width: 12em; }
 }
+
+/* ---------- voice tutor (boot/voice.js) ---------- */
+.vtu { position: fixed; z-index: 66; left: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; pointer-events: none; }
+.vtu > * { pointer-events: auto; }
+.vtu-b { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--glass); color: var(--ink);
+  border: 1px solid var(--line-2); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 12px 32px -10px rgba(0,0,0,.6);
+  font-size: 14px; font-weight: 600; transition: background .25s var(--ease), color .25s; }
+.vtu-b svg { width: 20px; height: 20px; flex: none; }
+.vtu-b:hover { background: var(--raised); }
+.vtu[data-s="wait"] .vtu-b { color: var(--ink-2); }
+.vtu[data-s="live"] .vtu-b { background: var(--brand); color: var(--on-c); border-color: transparent; animation: vtPulse 1.8s var(--ease) infinite; }
+@keyframes vtPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(168,181,255,.45), 0 12px 32px -10px rgba(0,0,0,.6); } 60% { box-shadow: 0 0 0 12px rgba(168,181,255,0), 0 12px 32px -10px rgba(0,0,0,.6); } }
+.vtu-cap { max-width: min(420px, calc(100vw - 48px)); padding: 10px 14px; border-radius: 14px; background: var(--raised); color: var(--ink); border: 1px solid var(--line);
+  font-size: 14px; line-height: 1.8; box-shadow: var(--sh-2); max-height: 30vh; overflow: auto; }
+.vtu-pic { position: relative; width: min(520px, calc(100vw - 48px)); padding: 14px; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--sh-2); }
+.vtu-pic svg { display: block; width: 100%; height: auto; }
+.vtu-x { position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; color: var(--ink-2); background: var(--raised); }
+.vtu-x svg { width: 16px; height: 16px; }
+.vtu-wait { padding: 26px 8px; text-align: center; color: var(--ink-3); font-size: 14px; }
+.toasts { bottom: 86px; }
+.app.focus ~ .vtu { display: none; }
+@media (max-width: 1099px) {
+  .vtu { left: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .vtu-b { width: 46px; padding: 0; justify-content: center; }
+  .vtu-b .vtu-l { display: none; }
+  .toasts { bottom: calc(136px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .vtu[data-s="live"] .vtu-b { animation: none; } }
