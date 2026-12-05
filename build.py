@@ -67,11 +67,12 @@ def runtime_data(A, img_url):
         for x in p['questions']: Q[x['id']] = q(x)
         if p['id'] in hp: continue
         r = {'id': p['id'], 'c': p['course'], 't': p['title'], 'en': p['en'], 'f': p['frequency'],
-             'cue': p['cue'], 'how': p['how'], 'trap': p['trap'], 'ex': p['example'], 'pr': p['practice']}
+             'ex': p['example'], 'pr': p['practice']}
         if p.get('table'): r['tbl'] = p['table']
         if p.get('tool'): r['w'] = p['tool']
         if p.get('rank'): r['rank'] = p['rank']
         if p.get('lesson'): r['ls'] = p['lesson']
+        if p.get('reviewStyle') == 'cheat': r['rvc'] = 1
         if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]

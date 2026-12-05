@@ -37,8 +37,8 @@ function vSolve(r) {
   const posTxt = cx.mode === 'pr' ? `تمرین ${fa(cx.idx + 1)} از ${fa(cx.list.length)}` : 'حل دوباره';
   const hint = st.hinted && !st.checked ? `<div class="hintb">${ic('bulb')}<div class="sb">${rich(q.s[0])}</div></div>` : '';
   return `<div class="view c-${cc}">
-    ${tb(back, posTxt + (dots ? ' ' + dots : ''), p ? `<button class="btn s soft tap" data-act="method-sheet">${ic('bolt', 's')}روش</button>` : '', '')}
-    <div class="solve ${p ? '' : 'solo'}">
+    ${tb(back, posTxt + (dots ? ' ' + dots : ''), '', '')}
+    <div class="solve solo">
       <div>
         <div class="solve-top"><a class="lnk tap" href="${back}">${ic('arr', 's')}${esc(backT)}</a><span class="pos">${posTxt}${dots}</span></div>
         <section class="card qc">
@@ -52,7 +52,6 @@ function vSolve(r) {
           <div class="qbar desk">${primBtn('')}${sec}</div>
         </section>
       </div>
-      ${p ? methodCard(p, 'side-only') : ''}
     </div>
     <div class="mob-bar">${sec ? `<div style="display:flex;gap:8px">${sec}</div>` : ''}${primBtn('l')}</div></div>`;
 }

@@ -86,7 +86,7 @@ function after(r, changed) {
     const tabs = $$('.stab');
     if ('IntersectionObserver' in W) {
       io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tabs.forEach(t => t.classList.toggle('on', 's-' + t.dataset.sec === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-      ['s-read', 's-method', 's-ex', 's-pr'].forEach(id => { const el = D.getElementById(id); if (el && el.offsetParent) io.observe(el); });
+      ['s-read', 's-ex', 's-pr'].forEach(id => { const el = D.getElementById(id); if (el && el.offsetParent) io.observe(el); });
     }
   } else if (r.name === 'sheet') {
     if (changed) { if (r.sec) setTimeout(() => goto(r.sec, false), 30); else scrollTo(0, 0); }
@@ -152,7 +152,6 @@ D.addEventListener('click', e => {
     case 'text-done': S.plan[a.dataset.d] = 1; save(); render(); break;
     case 'weak-sheet': weakSheet(); break;
     case 'close-sheet': closeSheet(); break;
-    case 'method-sheet': { const pid = solveCtx(r).pid; if (pid) openSheet(methodCard(PAT[pid], 'in-sheet')); break; }
     case 'goto': goto(a.dataset.sec); try { history.replaceState(null, '', `#/p/${r.pid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'sh-go': goto(a.dataset.sec); try { history.replaceState(null, '', `#/s/${r.cid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'vid-play': if (!navigator.onLine) { toast(`${ic('wifioff')}اینترنت وصل نیست و ویدیو پخش نمی‌شود`); break; } UI.vid = v; render(); break;
