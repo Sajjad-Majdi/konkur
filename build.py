@@ -246,6 +246,14 @@ self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(func
 self.addEventListener('fetch',function(e){
   var r=e.request;if(r.method!=='GET')return;
   var u=new URL(r.url);if(u.origin!==self.location.origin)return;
+  if(r.mode==='navigate'&&!/\/(index\.html)?$/.test(u.pathname)){
+    /* other pages (lessons/*): network-first under their own URL, never stored as the app page */
+    e.respondWith(caches.open(CACHE).then(function(c){
+      return fetch(r).then(function(res){if(res&&res.ok&&!res.redirected)c.put(r,res.clone());return res;})
+        .catch(function(){return c.match(r,{ignoreSearch:true}).then(function(m){return m||c.match('./index.html');});});
+    }));
+    return;
+  }
   if(r.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)){
     e.respondWith(caches.open(CACHE).then(function(c){
       return fetch(r,{cache:'no-cache'}).then(function(res){if(res&&res.ok)c.put('./index.html',res.clone());return res;})
@@ -335,7 +343,8 @@ def main():
     h = hashlib.sha256(SW.encode('utf-8'))   # a change to the worker code also renames the cache
     for n in sorted(files): h.update(n.encode()); h.update(files[n])
     digest = h.hexdigest()[:12]
-    assets = ['./'] + [n for n in sorted(files) if n != '.nojekyll']
+    # lesson pages are served at their clean URL (the host redirects *.html there; a redirected response cannot answer a navigation)
+    assets = ['./'] + [n[:-5] if n.startswith('lessons/') else n for n in sorted(files) if n != '.nojekyll']
     files['sw.js'] = (SW % {'hash': digest, 'assets': json.dumps(['./' + a if a != './' else a for a in assets])}).encode('utf-8')
     for n, b in files.items():
         if not n.endswith('.png') and not n.endswith('.webp') and not n.endswith('.jpg'):
