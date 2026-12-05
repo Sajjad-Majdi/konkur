@@ -18,6 +18,7 @@ import verify  # noqa: E402
 
 WEB = os.path.join(ROOT, 'web')
 FONTS = os.path.join(ROOT, 'fonts')
+LESSONS = os.path.join(ROOT, 'lessons')
 DOCS = os.path.join(ROOT, 'docs')
 EXE_DIR = os.path.normpath(os.path.join(ROOT, '..', 'Executables'))
 EXE = os.path.join(EXE_DIR, 'konkur-notebook.html')
@@ -70,6 +71,7 @@ def runtime_data(A, img_url):
         if p.get('table'): r['tbl'] = p['table']
         if p.get('tool'): r['w'] = p['tool']
         if p.get('rank'): r['rank'] = p['rank']
+        if p.get('lesson'): r['ls'] = p['lesson']
         if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
@@ -172,6 +174,20 @@ def assert_offline(name, text, allowed_links):
     t = t.replace(SVG_NS, '')
     for bad in ('http://', 'https://', '<link rel="stylesheet', 'src="http', '@import', 'url(http', 'src="//', "url(//"):
         assert bad not in t, '%s: external reference %s' % (name, bad)
+
+
+# ---------------- illustrated lessons (lessons/<name>/: shell.html + bodyA..D.html + app.js, one offline page each) ----------------
+def lesson_pages():
+    out = {}
+    if not os.path.isdir(LESSONS): return out
+    font = base64.b64encode(rd(os.path.join(LESSONS, 'vazirmatn-var.woff2'), 'rb')).decode('ascii')
+    for name in sorted(os.listdir(LESSONS)):
+        d = os.path.join(LESSONS, name)
+        if not os.path.isfile(os.path.join(d, 'shell.html')): continue
+        body = ''.join(rd(f) for f in sorted(glob.glob(os.path.join(d, 'body*.html'))))
+        html = rd(os.path.join(d, 'shell.html')).replace('/*FONT*/', font).replace('<!--BODY-->', body).replace('/*JS*/', rd(os.path.join(d, 'app.js')))
+        out['lessons/%s.html' % name] = html.encode('utf-8')
+    return out
 
 
 # ---------------- icons (PNG written with zlib only) ----------------
@@ -314,6 +330,7 @@ def main():
     files['icon-512.png'] = icon_png(512)
     files['icon-maskable-512.png'] = icon_png(512, maskable=True)
     for src in sorted(images): files[src] = rd(os.path.join(verify.CONTENT, *src.split('/')), 'rb')
+    files.update(lesson_pages())
     files['.nojekyll'] = b''
     h = hashlib.sha256(SW.encode('utf-8'))   # a change to the worker code also renames the cache
     for n in sorted(files): h.update(n.encode()); h.update(files[n])

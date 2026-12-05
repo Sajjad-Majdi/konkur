@@ -1,0 +1,334 @@
+
+<!-- ================= 8 ================= -->
+<section class="part" id="s8">
+<h2><span class="n">۸</span>چرا جدول کافی نیست و CNF چیست</h2>
+<p><b>سوال شروع:</b> اگر سی گزاره داشته باشیم، باز هم می‌شود همه کارت‌ها را کشید؟</p>
+<p>تا اینجا همه چیز را با شمردن کارت‌ها حل کردیم. ولی تعداد کارت‌ها با هر گزاره تازه دو برابر می‌شود. با سی گزاره بیش از یک میلیارد کارت داریم، که کشیدنش ممکن نیست. برای همین روش‌هایی ساخته‌اند که بدون کشیدن جدول به همان جواب برسند. مهم‌ترینشان <b>رزولوشن</b> است، و رزولوشن فقط روی جمله‌هایی کار می‌کند که به شکل CNF نوشته شده باشند.</p>
+<h3>سه کلمه تازه</h3>
+<ol class="steps">
+<li><b><span class="term" data-def="لفظ یعنی یک گزاره تنها یا نقیض یک گزاره تنها، مثل P یا ¬P.">لفظ</span></b> (Literal) یعنی یک گزاره تنها یا نقیض یک گزاره تنها. مثلاً <span class="f">P</span> و <span class="f">¬R</span> هر کدام یک لفظ‌اند.</li>
+<li><b><span class="term" data-def="کلاز یعنی چند لفظ که با «یا» به هم وصل شده‌اند، مثل ¬P ∨ R.">کلاز</span></b> (clause) یعنی چند لفظ که با «یا» به هم وصل شده‌اند، مثل <span class="f">¬P ∨ R</span>. یک لفظ تنها هم خودش یک کلاز حساب می‌شود.</li>
+<li><b>CNF</b> یعنی چند کلاز که با «و» به هم وصل شده‌اند، مثل <span class="f">(¬P ∨ R) ∧ (¬Q ∨ R)</span>. پس CNF یعنی «و»ای از «یا»ها.</li>
+</ol>
+<div class="box why"><p>یک راه خوب برای دیدن یک کلاز این است که بپرسی «این کلاز کدام کارت‌ها را ممنوع می‌کند؟». کلاز <span class="f">¬P ∨ R</span> فقط وقتی نادرست است که همه لفظ‌هایش نادرست باشند، یعنی <span class="f">P = T</span> و <span class="f">R = F</span>. پس این کلاز فقط کارت‌های «باران می‌آید ولی زمین خشک است» را خط می‌زند. جمله CNF یعنی همه کلازها با هم، پس کارت‌هایی می‌مانند که هیچ کلازی خطشان نزده باشد.</p></div>
+
+<h3>تبدیل یک جمله به CNF، قدم‌به‌قدم</h3>
+<p>جمله بخش ۳ را تبدیل می‌کنیم: <span class="f">(P ∨ Q) ⇒ R</span>.</p>
+<div class="player">
+<div class="stp"><p><b>قدم ۱، حذف ⇔ و ⇒:</b> هر <span class="f">α ⇔ β</span> را به <span class="f">(α ⇒ β) ∧ (β ⇒ α)</span> تبدیل کن، و بعد هر <span class="f">α ⇒ β</span> را به <span class="f">¬α ∨ β</span>. این جمله ⇔ ندارد، پس فقط شرطی را عوض می‌کنیم:</p><p style="text-align:center"><span class="f">¬(P ∨ Q) ∨ R</span></p></div>
+<div class="stp"><p><b>قدم ۲، بردن نقیض به داخل:</b> با قانون دمورگان نقیض را تا جایی جلو می‌بریم که فقط روی گزاره‌های تنها بنشیند. نقیضِ «یا» می‌شود «و»ی نقیض‌ها:</p><p style="text-align:center"><span class="f">(¬P ∧ ¬Q) ∨ R</span></p></div>
+<div class="stp"><p><b>قدم ۳، پخش «یا» روی «و»:</b> قاعده <span class="f">(A ∧ B) ∨ C ≡ (A ∨ C) ∧ (B ∨ C)</span> مثل ضرب کردن در پرانتز است: C به هر دو تکه داخل پرانتز می‌چسبد.</p><p style="text-align:center"><span class="f">(¬P ∨ R) ∧ (¬Q ∨ R)</span></p></div>
+<div class="stp"><p><b>نتیجه:</b> دو کلاز داریم. کلاز اول کارت‌های «باران می‌آید ولی زمین خشک است» را ممنوع می‌کند و کلاز دوم کارت‌های «آب‌پاش روشن است ولی زمین خشک است» را. کارت‌های روشن دقیقاً همان کارت‌های بخش ۳ هستند، چون تبدیل به CNF معنی جمله را عوض نمی‌کند.</p>
+<div class="worlds" data-vars="pqr" data-a="(!p||r)&&(!q||r)" data-nosum="1"></div></div>
+</div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="part" id="s9">
+<h2><span class="n">۹</span>رزولوشن</h2>
+<p><b>سوال شروع:</b> اگر دو کلاز داشته باشیم که یکی <span class="f">P</span> دارد و دیگری <span class="f">¬P</span>، از کنار هم گذاشتنشان چه چیزی می‌فهمیم؟</p>
+<div class="fig"><svg viewBox="0 0 620 200" role="img" aria-label="قاعده رزولوشن">
+<g font-size="20" text-anchor="middle" style="direction:ltr">
+<rect x="40" y="20" width="200" height="50" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="110" y="52">A ∨</text><text x="185" y="52" fill="var(--t)" font-weight="800">P</text>
+<rect x="380" y="20" width="200" height="50" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="440" y="52">B ∨</text><text x="515" y="52" fill="var(--f)" font-weight="800">¬P</text>
+<line x1="185" y1="60" x2="515" y2="60" stroke="var(--y)" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M140 74 L290 128 M480 74 L330 128" stroke="var(--soft)" stroke-width="2" fill="none"/>
+<rect x="210" y="130" width="200" height="50" rx="12" fill="var(--ys)" stroke="var(--y)" stroke-width="2"/>
+<text x="310" y="162">A ∨ B</text>
+</g>
+<text x="310" y="104" font-size="14" text-anchor="middle" fill="var(--y)">P و ¬P همدیگر را خنثی می‌کنند</text>
+</svg>
+<figcaption>دو کلاز که یک جفت لفظ مخالف دارند (<span class="f">P</span> و <span class="f">¬P</span>) با هم ترکیب می‌شوند، آن جفت حذف می‌شود و بقیه لفظ‌ها در یک کلاز تازه کنار هم می‌نشینند.</figcaption></div>
+<p><b>چرا این قاعده درست است؟</b> فرض کن هر دو کلاز درست‌اند و یک کارت دلخواه را نگاه کن. اگر در آن کارت <span class="f">P</span> درست باشد، <span class="f">¬P</span> نادرست است، پس برای درست ماندن کلاز دوم باید <span class="f">B</span> درست باشد. اگر <span class="f">P</span> نادرست باشد، برای درست ماندن کلاز اول باید <span class="f">A</span> درست باشد. در هر دو حالت دست‌کم یکی از <span class="f">A</span> و <span class="f">B</span> درست است، پس <span class="f">A ∨ B</span> درست است.</p>
+<div class="box key"><p>اگر کلاز <span class="f">P</span> و کلاز <span class="f">¬P</span> را با هم رزولوشن کنیم، هیچ لفظی باقی نمی‌ماند. به این کلاز <b>کلاز تهی</b> می‌گوییم و با <span class="f">□</span> نشانش می‌دهیم. کلاز تهی در هیچ کارتی درست نیست، پس رسیدن به آن یعنی جمله‌هایی که با آن‌ها شروع کردیم با هم تناقض داشتند.</p></div>
+
+<h3>اثبات با تناقض: روش کامل</h3>
+<p>برای اینکه نشان بدهیم «پایگاه دانش» ما، یعنی مجموعه جمله‌هایی که می‌دانیم درست‌اند (KB)، نتیجه منطقی‌اش جمله α است، از آزمون دوم بخش ۵ استفاده می‌کنیم: باید نشان بدهیم <span class="f">KB ∧ ¬α</span> تناقض است.</p>
+<ol class="steps">
+<li>نقیض سوال، یعنی <span class="f">¬α</span>، را به KB اضافه کن. دقت کن که اول نقیض را بگیری و بعد به CNF ببری.</li>
+<li>همه جمله‌ها را به CNF ببر و کلازهایشان را جدا جدا بنویس.</li>
+<li>هر بار دو کلاز را که یک جفت لفظ مخالف دارند رزولوشن کن و کلاز تازه را به فهرست اضافه کن.</li>
+<li>اگر به کلاز تهی رسیدی، <span class="f">KB ⊨ α</span> ثابت شده است. اگر دیگر هیچ کلاز تازه‌ای ساخته نمی‌شود و کلاز تهی پیدا نشده، <span class="f">KB ⊭ α</span>.</li>
+</ol>
+<h3>یک مثال کامل</h3>
+<p>KB می‌گوید «اگر باران بیاید یا آب‌پاش روشن باشد، زمین خیس است» و «باران می‌آید». سوال این است که آیا «زمین خیس است» نتیجه منطقی KB است.</p>
+<div class="player">
+<div class="stp"><p>کلازهای KB را از بخش ۸ داریم، و نقیض سوال <span class="f">¬R</span> را هم اضافه می‌کنیم. چهار کلاز داریم:</p><p style="text-align:center"><span class="clause">¬P ∨ R</span><span class="clause">¬Q ∨ R</span><span class="clause">P</span><span class="clause">¬R</span></p></div>
+<div class="stp"><p>کلاز <span class="f">P</span> و کلاز <span class="f">¬P ∨ R</span> جفت مخالف <span class="f">P</span> و <span class="f">¬P</span> را دارند. این جفت حذف می‌شود و کلاز تازه <span class="f">R</span> می‌ماند:</p><p style="text-align:center"><span class="clause"><span class="strike">¬P</span> ∨ R</span> + <span class="clause"><span class="strike">P</span></span> → <span class="clause new">R</span></p></div>
+<div class="stp"><p>کلاز تازه <span class="f">R</span> و کلاز <span class="f">¬R</span> جفت مخالف‌اند. با حذفشان هیچ لفظی نمی‌ماند:</p><p style="text-align:center"><span class="clause new">R</span> + <span class="clause">¬R</span> → <span class="clause empty">□</span></p></div>
+<div class="stp"><p>به کلاز تهی رسیدیم، پس <span class="f">KB ∧ ¬R</span> تناقض است و در نتیجه <span class="f">KB ⊨ R</span>. با کارت‌ها هم همین را می‌بینیم: کارتی نیست که KB در آن درست و R نادرست باشد.</p>
+<div class="worlds" data-vars="pqr" data-a="imp(p||q,r)&&p" data-b="r" data-la="KB" data-lb="R" data-nosum="1"></div></div>
+</div>
+<div class="box trap"><p>در هر قدم فقط <b>یک</b> جفت لفظ مخالف حذف می‌شود. کلاز <span class="f">P ∨ Q</span> و کلاز <span class="f">¬P ∨ ¬Q</span> دو جفت مخالف دارند، ولی رزولوشنشان کلاز تهی نمی‌دهد. اگر روی P رزولوشن کنیم نتیجه <span class="f">Q ∨ ¬Q</span> است، که بدیهی است و به هیچ دردی نمی‌خورد.</p></div>
+<div class="box trap"><p>اول نقیض سوال را بگیر و بعد آن را به CNF ببر. اگر سوال <span class="f">P ∧ Q</span> باشد، نقیضش <span class="f">¬P ∨ ¬Q</span> است که <b>یک</b> کلاز است، نه دو کلاز جدای <span class="f">¬P</span> و <span class="f">¬Q</span>.</p></div>
+
+<h3>سه سوال درباره هر روش استنتاج</h3>
+<p>درباره هر روشی که بدون جدول به جواب می‌رسد، سه سوال می‌پرسیم. جواب این سه سوال برای رزولوشن در منطق گزاره‌ای در ادامه آمده است.</p>
+<ol class="steps">
+<li><b>صحیح است؟</b> (sound) یعنی هر چیزی که روش ثابت می‌کند واقعاً نتیجه منطقی باشد. رزولوشن صحیح است، چون همان‌طور که دیدیم هر کلاز تازه در هر کارتی که کلازهای قبلی درست‌اند درست است.</li>
+<li><b>کامل است؟</b> (complete) یعنی هر نتیجه منطقی را بتواند ثابت کند. رزولوشن «برای اثبات با تناقض کامل است». یعنی خودش همه جمله‌های درست را نمی‌سازد، ولی هر وقت <span class="f">KB ∧ ¬α</span> تناقض باشد، حتماً به کلاز تهی می‌رسد.</li>
+<li><b>تمام می‌شود؟</b> در منطق گزاره‌ای بله، چون با تعداد محدودی گزاره فقط تعداد محدودی کلاز متفاوت می‌شود ساخت، پس بالاخره کلاز تازه‌ای نمی‌ماند.</li>
+</ol>
+<div class="box key"><p>رزولوشن برای جمله بدیهی هم به کار می‌آید. طبق بخش ۴، جمله α بدیهی است دقیقاً وقتی که <span class="f">¬α</span> تناقض باشد. پس رزولوشن را روی کلازهای <span class="f">¬α</span> اجرا می‌کنی. اگر به کلاز تهی برسی، α بدیهی است. اگر رزولوشن تمام شود و کلاز تهی پیدا نشود، <span class="f">¬α</span> صدق‌پذیر است، پس α بدیهی نیست. چون در منطق گزاره‌ای رزولوشن همیشه تمام می‌شود، در هر دو حالت به جواب می‌رسی.</p></div>
+<div class="q sim"><span class="tag">سوال شبیه کنکور</span>
+<p>اعمال الگوریتم رزولوشن روی کدام مورد منجر به پیدایش کلاز تهی می‌شود؟</p>
+<ol class="opts"><li><span class="f">(A ⇒ B) ∧ (B ⇒ A)</span></li><li><span class="f">(A ∨ B) ∧ (¬A ∨ C) ∧ ¬B</span></li><li><span class="f">(A ∨ ¬B) ∧ B ∧ ¬A</span></li><li><span class="f">¬(A ∧ B) ∧ A</span></li></ol>
+<p><b>از کجا بفهمیم با چه ابزاری حل کنیم:</b> کلاز تهی فقط از یک تناقض به دست می‌آید. پس سوال در واقع می‌پرسد کدام جمله تناقض است، و برای رد هر گزینه کافی است یک کارت پیدا کنی که آن را درست کند.</p>
+<details class="check"><summary>دیدن حل کامل</summary>
+<ol class="steps">
+<li>گزینه ۱ وقتی A و B هر دو درست باشند درست است، پس Satisfiable است.</li>
+<li>گزینه ۲ با کارت <span class="f">A = T, B = F, C = T</span> درست است.</li>
+<li>گزینه ۳ سه کلاز دارد: <span class="f">A ∨ ¬B</span>، <span class="f">B</span> و <span class="f">¬A</span>. رزولوشن <span class="f">A ∨ ¬B</span> با <span class="f">B</span> کلاز <span class="f">A</span> را می‌دهد، و <span class="f">A</span> با <span class="f">¬A</span> کلاز تهی را.</li>
+<li>گزینه ۴ با کارت <span class="f">A = T, B = F</span> درست است. پس جواب <b>گزینه ۳</b> است.</li>
+</ol></details></div>
+<div class="q"><span class="tag">کنکور ۱۴۰۴، سوال ۷۰</span>
+<p>جمله زیر را در منطق گزاره‌ای در نظر بگیرید. کدام مورد درست است؟ (در صورت سوال، بدیهی یعنی همیشه درست یا جمله بدیهی.)</p>
+<p style="text-align:center"><span class="f">[(A ⇒ C) ∨ (B ⇒ C)] ⇒ [(A ∨ B) ⇒ C]</span></p>
+<ol class="opts"><li>با استفاده از روش رزولوشن در کنار استفاده از جدول درستی می‌توان بدیهی بودن جمله را نشان داد.</li><li>با استفاده از روش رزولوشن نمی‌توان راجع به بدیهی بودن یا نبودن این جمله نتیجه‌ای گرفت.</li><li>با استفاده از روش رزولوشن می‌توان بدیهی نبودن این جمله را نشان داد.</li><li>با استفاده از روش رزولوشن می‌توان بدیهی بودن این جمله را نشان داد.</li></ol>
+<p><b>از کجا بفهمیم با چه ابزاری حل کنیم:</b> کلمه «بدیهی» یعنی باید ببینی جمله در همه کارت‌ها درست است یا نه، و برای رد کردنش یک مثال نقض کافی است.</p>
+<details class="check"><summary>دیدن حل کامل</summary>
+<div class="player">
+<div class="stp"><p>اول بررسی می‌کنیم جمله بدیهی است یا نه. یک جمله شرطی فقط وقتی نادرست است که شرطش درست و نتیجه‌اش نادرست باشد. پس دنبال کارتی می‌گردیم که <span class="f">(A ∨ B) ⇒ C</span> در آن نادرست باشد: باید <span class="f">C = F</span> باشد و دست‌کم یکی از A و B درست باشد.</p></div>
+<div class="stp"><p>کارت <span class="f">A = T, B = F, C = F</span> را امتحان می‌کنیم. تکه <span class="f">B ⇒ C</span> می‌شود <span class="f">F ⇒ F</span> که درست است، پس شرط بزرگ <span class="f">(A ⇒ C) ∨ (B ⇒ C)</span> درست است. نتیجه بزرگ <span class="f">(A ∨ B) ⇒ C</span> می‌شود <span class="f">T ⇒ F</span> که نادرست است. پس کل جمله در این کارت نادرست است و جمله بدیهی نیست. گزینه ۱ و گزینه ۴ رد می‌شوند.</p></div>
+<div class="stp"><p>حالا سراغ رزولوشن می‌رویم. اگر رزولوشن را روی کلازهای نقیض جمله اجرا کنیم، چون در منطق گزاره‌ای همیشه تمام می‌شود، کار بالاخره تمام می‌شود. چون نقیض جمله صدق‌پذیر است (همان کارت بالا)، کلاز تهی به دست نمی‌آید. پس رزولوشن نشان می‌دهد نقیض صدق‌پذیر است، یعنی جمله بدیهی نیست. گزینه ۲ هم رد می‌شود، چون رزولوشن به نتیجه می‌رسد.</p></div>
+<div class="stp"><p>جواب <b>گزینه ۳</b> است: با رزولوشن می‌توان بدیهی نبودن این جمله را نشان داد.</p></div>
+</div></details>
+</div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="part" id="s10">
+<h2><span class="n">۱۰</span>کلاز هورن، معین و هدف، و زنجیره‌سازی</h2>
+<p><b>سوال شروع:</b> بیشتر قانون‌های روزمره شکل «اگر این‌ها درست باشند، آن درست است» دارند. این شکل چه ویژگی خاصی دارد؟</p>
+<p>در یک کلاز، لفظی که نقیض ندارد را <span class="pos">مثبت</span> (سبز) و لفظی که نقیض دارد را <span class="neg">منفی</span> (قرمز) می‌نامیم. سه نوع کلاز بر اساس تعداد لفظ‌های مثبتشان اسم دارند:</p>
+<div class="bins">
+<div><b>کلاز معین</b><br>دقیقاً یک لفظ مثبت<p class="f" style="white-space:normal"><span class="neg">¬A</span> ∨ <span class="neg">¬B</span> ∨ <span class="pos">L</span></p><p style="font-size:14px">یعنی <span class="f">(A ∧ B) ⇒ L</span></p><p class="f"><span class="pos">A</span></p><p style="font-size:14px">یعنی «A یک واقعیت است»</p></div>
+<div><b>کلاز هدف</b><br>هیچ لفظ مثبتی ندارد<p class="f"><span class="neg">¬A</span> ∨ <span class="neg">¬B</span></p><p style="font-size:14px">یعنی <span class="f">A ∧ B</span> نمی‌تواند درست باشد</p></div>
+<div><b>کلاز هورن</b><br>حداکثر یک لفظ مثبت<p style="font-size:14px">پس هم همه کلازهای معین و هم همه کلازهای هدف، کلاز هورن هستند.</p></div>
+</div>
+<p>کلاز <span class="f"><span class="pos">P</span> ∨ <span class="pos">Q</span></span> دو لفظ مثبت دارد، پس هورن نیست.</p>
+<div class="box why"><p>چرا کلاز معین همان «اگر... آنگاه» است؟ کلاز <span class="f">¬A ∨ ¬B ∨ L</span> را با دمورگان می‌شود <span class="f">¬(A ∧ B) ∨ L</span> نوشت، و طبق بخش ۶ این همان <span class="f">(A ∧ B) ⇒ L</span> است. لفظ‌های منفی شرط‌ها را می‌سازند و تنها لفظ مثبت نتیجه است.</p></div>
+
+<h3>رزولوشن روی این کلازها چه می‌دهد؟</h3>
+<p>در رزولوشن، یک لفظ مثبت از یک کلاز و نقیضش از کلاز دیگر حذف می‌شود. پس تعداد لفظ‌های مثبت کلاز تازه حداکثر برابر است با جمع لفظ‌های مثبت دو کلاز منهای یک. از این قاعده سه نتیجه می‌گیریم:</p>
+<ol class="steps">
+<li>رزولوشن دو کلاز هورن یک کلاز هورن می‌دهد.</li>
+<li>رزولوشن دو کلاز معین یک کلاز معین می‌دهد.</li>
+<li>رزولوشن یک کلاز معین با یک کلاز هورن، کلاز هورن می‌دهد ولی <b>لزوماً معین نمی‌دهد</b>.</li>
+</ol>
+<div class="box trap"><p>مثال نتیجه سوم: کلاز معین <span class="f">¬P ∨ <span class="pos">Q</span></span> را با کلاز هدف <span class="f">¬Q</span> رزولوشن کن. لفظ مثبت <span class="f">Q</span> با <span class="f">¬Q</span> حذف می‌شود و <span class="f">¬P</span> می‌ماند، که هیچ لفظ مثبتی ندارد. پس نتیجه یک کلاز هدف است: هورن است ولی معین نیست.</p></div>
+
+<div class="q sim"><span class="tag">سوال شبیه کنکور</span>
+<p>در منطق گزاره‌ای، فرض کنید دو کلاز دقیقاً یک لفظ متناقض دارند و روی همان لفظ رزولوشن انجام می‌شود. کدام مورد <b>درست</b> است؟</p>
+<ol class="opts"><li>نتیجه رزولوشن یک کلاز معین با یک کلاز هدف، حتماً یک کلاز معین است.</li><li>نتیجه رزولوشن دو کلاز هورن ممکن است دو لفظ مثبت داشته باشد.</li><li>نتیجه رزولوشن دو کلاز معین، حتماً یک کلاز معین است.</li><li>نتیجه رزولوشن دو کلاز هدف، حتماً یک کلاز هدف است.</li></ol>
+<p><b>از کجا بفهمیم با چه ابزاری حل کنیم:</b> لفظ‌های مثبت را بشمار. تعداد لفظ‌های مثبت نتیجه حداکثر جمع دو کلاز منهای یک است.</p>
+<details class="check"><summary>دیدن حل کامل</summary>
+<p>گزینه ۱ غلط است: کلاز معین <span class="f">¬P ∨ Q</span> با کلاز هدف <span class="f">¬Q</span> کلاز <span class="f">¬P</span> را می‌دهد که معین نیست. گزینه ۲ غلط است، چون نتیجه حداکثر <span class="f">1 + 1 − 1 = 1</span> لفظ مثبت دارد. گزینه ۴ غلط است، چون دو کلاز هدف هیچ لفظ مثبتی ندارند، پس جفت متناقضی ندارند و اصلاً نمی‌شود رزولوشنشان کرد. گزینه ۳ درست است، چون نتیجه دقیقاً <span class="f">1 + 1 − 1 = 1</span> لفظ مثبت دارد. جواب <b>گزینه ۳</b> است.</p></details></div>
+<h3>زنجیره‌سازی رو به جلو و رو به عقب</h3>
+<p>وقتی همه کلازها هورن باشند، روش‌های خیلی سریع‌تری از رزولوشن عمومی داریم که در زمان خطی کار می‌کنند. قانون‌ها و واقعیت‌های زیر را در نظر بگیر:</p>
+<p style="text-align:center"><span class="f">A ∧ B ⇒ L</span> &nbsp; <span class="f">B ∧ L ⇒ M</span> &nbsp; <span class="f">L ∧ M ⇒ P</span> &nbsp; <span class="f">P ⇒ Q</span> &nbsp; واقعیت‌ها: <span class="f">A</span> و <span class="f">B</span></p>
+<div class="fig"><svg viewBox="0 0 420 300" role="img" aria-label="گراف قانون‌ها">
+<g stroke="var(--soft)" stroke-width="2" fill="none">
+<path d="M110 255 L150 200"/><path d="M310 255 L170 200"/><path d="M310 255 L270 155"/><path d="M160 180 L255 150"/>
+<path d="M160 175 L200 105"/><path d="M270 140 L220 105"/><path d="M210 85 L210 45"/>
+</g>
+<g font-size="20" text-anchor="middle" font-weight="800">
+<circle cx="110" cy="265" r="22" fill="var(--ts)"/><text x="110" y="272">A</text>
+<circle cx="310" cy="265" r="22" fill="var(--ts)"/><text x="310" y="272">B</text>
+<circle cx="160" cy="185" r="22" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="160" y="192">L</text>
+<circle cx="270" cy="145" r="22" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="270" y="152">M</text>
+<circle cx="210" cy="95" r="22" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="210" y="102">P</text>
+<circle cx="210" cy="30" r="22" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="210" y="37">Q</text>
+</g></svg>
+<figcaption>هر گره یک گزاره است. دو یا چند خطی که به یک گره می‌رسند یعنی همه آن شرط‌ها با هم لازم‌اند. گره‌های سبز واقعیت‌هایی هستند که از اول می‌دانیم.</figcaption></div>
+<p><b>زنجیره‌سازی رو به جلو</b> از واقعیت‌ها شروع می‌کند. هر قانونی که همه شرط‌هایش معلوم شده باشد اجرا می‌شود و نتیجه‌اش به واقعیت‌ها اضافه می‌شود، و این کار تا وقتی ادامه دارد که چیز تازه‌ای به دست نیاید.</p>
+<div class="player">
+<div class="stp"><p>از اول می‌دانیم <span class="f">A</span> و <span class="f">B</span> درست‌اند.</p></div>
+<div class="stp"><p>قانون <span class="f">A ∧ B ⇒ L</span> هر دو شرطش معلوم است، پس <span class="f">L</span> درست است.</p></div>
+<div class="stp"><p>قانون <span class="f">B ∧ L ⇒ M</span> حالا هر دو شرطش معلوم است، پس <span class="f">M</span> درست است.</p></div>
+<div class="stp"><p>قانون <span class="f">L ∧ M ⇒ P</span> حالا کامل است، پس <span class="f">P</span> درست است.</p></div>
+<div class="stp"><p>قانون <span class="f">P ⇒ Q</span> اجرا می‌شود و <span class="f">Q</span> هم درست است. هیچ قانون تازه‌ای نمانده و کار تمام است.</p></div>
+</div>
+<p><b>زنجیره‌سازی رو به عقب</b> از سوال شروع می‌کند. برای ثابت کردن یک هدف، قانونی را پیدا می‌کند که نتیجه‌اش همان هدف است و بعد شرط‌های آن قانون را هدف‌های تازه می‌کند، تا جایی که به واقعیت‌ها برسد.</p>
+<div class="player">
+<div class="stp"><p>هدف این است که <span class="f">Q</span> را ثابت کنیم. قانون <span class="f">P ⇒ Q</span> نتیجه‌اش Q است، پس هدف تازه <span class="f">P</span> است.</p></div>
+<div class="stp"><p>قانون <span class="f">L ∧ M ⇒ P</span> نتیجه‌اش P است، پس دو هدف تازه داریم: <span class="f">L</span> و <span class="f">M</span>.</p></div>
+<div class="stp"><p>برای <span class="f">L</span> قانون <span class="f">A ∧ B ⇒ L</span> را داریم، و A و B هر دو واقعیت‌اند. پس L ثابت شد.</p></div>
+<div class="stp"><p>برای <span class="f">M</span> قانون <span class="f">B ∧ L ⇒ M</span> را داریم. B واقعیت است و L را در قدم قبل ثابت کردیم. پس M ثابت شد، پس P ثابت شد، و در نتیجه Q ثابت شد.</p></div>
+</div>
+<div class="box why"><p>زنجیره‌سازی رو به جلو همه چیزهایی را که می‌شود فهمید پیدا می‌کند، حتی چیزهایی که به سوال ربطی ندارند. زنجیره‌سازی رو به عقب فقط سراغ چیزهایی می‌رود که برای سوال لازم‌اند، پس معمولاً کار کمتری می‌کند.</p></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="part" id="s11">
+<h2><span class="n">۱۱</span>منطق مرتبه اول: چه چیزی تازه است</h2>
+<p><b>سوال شروع:</b> در منطق گزاره‌ای چطور بگوییم «هر دانشجویی کتاب می‌خواند»؟</p>
+<p>در منطق گزاره‌ای هر جمله یک حرف جداست. «علی دانشجوست» یک حرف می‌شود و «رضا دانشجوست» یک حرف دیگر، و منطق هیچ ربطی بین این دو نمی‌بیند. برای گفتن «هر دانشجویی» باید برای تک‌تک آدم‌ها یک جمله بنویسیم. منطق مرتبه اول این مشکل را با چند ابزار تازه حل می‌کند:</p>
+<table class="words">
+<thead><tr><th>ابزار</th><th>مثال</th><th>معنی</th></tr></thead>
+<tbody>
+<tr><td>ثابت</td><td><span class="f">Ali</span></td><td>اسم یک چیز مشخص در دنیا.</td></tr>
+<tr><td>متغیر</td><td><span class="f">x</span></td><td>جای خالی‌ای که هر چیزی می‌تواند در آن بنشیند.</td></tr>
+<tr><td>محمول</td><td><span class="f">Student(x)</span></td><td>ویژگی یا رابطه‌ای که درباره چیزها درست یا نادرست است، مثلاً «x دانشجوست».</td></tr>
+<tr><td>تابع</td><td><span class="f">Father(x)</span></td><td>چیزی که از روی یک چیز دیگر یک چیز مشخص می‌سازد، مثلاً «پدرِ x». تابع خودش درست یا نادرست نیست، بلکه به یک چیز اشاره می‌کند.</td></tr>
+<tr><td>سور عمومی</td><td><span class="f">∀x</span></td><td>«برای همه x».</td></tr>
+<tr><td>سور وجودی</td><td><span class="f">∃x</span></td><td>«دست‌کم یک x وجود دارد که».</td></tr>
+</tbody></table>
+<div class="box key"><p>در سوال‌های کنکور (مثلاً سوال یکسان‌سازی ۱۳۹۹) قرار این است که <b>حرف کوچک متغیر است و حرف بزرگ ثابت</b>. در این صفحه هم همین قرار را رعایت می‌کنیم. در زبان Prolog قرار برعکس است، پس اگر جای دیگری خواندی گیج نشو.</p></div>
+<p>حالا «هر دانشجویی کتاب می‌خواند» این‌طور نوشته می‌شود: <span class="f">∀x (Student(x) ⇒ Reads(x))</span>. و «یک دانشجوی تنبل وجود دارد» این‌طور: <span class="f">∃x (Student(x) ∧ Lazy(x))</span>.</p>
+<div class="box trap"><p>سور عمومی معمولاً با ⇒ می‌آید و سور وجودی با ∧. جمله <span class="f">∀x (Student(x) ∧ Reads(x))</span> می‌گوید «همه چیزهای دنیا دانشجو هستند و کتاب می‌خوانند»، که حرف دیگری است. جمله <span class="f">∃x (Student(x) ⇒ Lazy(x))</span> هم با هر چیزی که دانشجو نباشد درست می‌شود، چون شرطی با شرط نادرست درست است.</p></div>
+
+<h3>نقیض سورها</h3>
+<div class="fig"><svg viewBox="0 0 620 150" role="img" aria-label="نقیض همه">
+<g font-size="34" text-anchor="middle"><text x="70" y="60">🙂</text><text x="150" y="60">🙂</text><text x="230" y="60">😟</text><text x="310" y="60">🙂</text></g>
+<g font-size="14" text-anchor="middle"><text x="70" y="85">قبول</text><text x="150" y="85">قبول</text><text x="230" y="85" fill="var(--f)" font-weight="800">رد</text><text x="310" y="85">قبول</text></g>
+<text x="480" y="45" font-size="16" text-anchor="middle">«همه قبول شدند» نادرست است</text>
+<text x="480" y="75" font-size="16" text-anchor="middle" font-weight="800">یعنی</text>
+<text x="480" y="105" font-size="16" text-anchor="middle">«کسی هست که قبول نشد»</text>
+<text x="190" y="130" font-size="15" text-anchor="middle" style="direction:ltr">¬∀x Passed(x) ≡ ∃x ¬Passed(x)</text>
+</svg>
+<figcaption>برای اینکه «همه قبول شدند» نادرست باشد، کافی است یک نفر قبول نشده باشد.</figcaption></div>
+<p>وقتی نقیض از روی یک سور رد می‌شود، نوع سور عوض می‌شود. نقیضِ «برای همه» می‌شود «وجود دارد ... که نه»: <span class="f">¬∀x P(x) ≡ ∃x ¬P(x)</span>. نقیضِ «وجود دارد» هم می‌شود «برای همه ... نه»: <span class="f">¬∃x P(x) ≡ ∀x ¬P(x)</span>. مثلاً «کسی تقلب نکرد» یعنی «هر کسی را نگاه کنی تقلب نکرده است».</p>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="part" id="s12">
+<h2><span class="n">۱۲</span>تبدیل به فرم کلاز و اسکولم‌سازی</h2>
+<p><b>سوال شروع:</b> رزولوشن فقط با کلاز کار می‌کند. جمله‌ای که سور دارد را چطور به کلاز تبدیل کنیم؟</p>
+<h3>اسکولم‌سازی با تصویر</h3>
+<p>بزرگ‌ترین مشکل سور وجودی است، چون کلاز جایی برای «وجود دارد» ندارد. راه حل این است که به آن چیزی که وجود دارد یک اسم بدهیم.</p>
+<div class="fig"><svg viewBox="0 0 640 230" role="img" aria-label="تابع اسکولم">
+<g font-size="15" text-anchor="middle">
+<g transform="translate(320,0)"><text x="160" y="22" font-weight="800" style="direction:ltr">∀x ∃y Loves(x, y)</text>
+<text x="160" y="42">هر کس کسی را دوست دارد</text>
+<g font-size="28"><text x="60" y="90">🧑</text><text x="60" y="140">👩</text><text x="60" y="190">👨</text><text x="260" y="90">🧒</text><text x="260" y="140">👵</text><text x="260" y="190">👴</text></g>
+<g stroke-width="3" fill="none"><path d="M85 82 L240 82" stroke="var(--acc)"/><path d="M85 132 L240 182" stroke="var(--acc)"/><path d="M85 182 L240 132" stroke="var(--acc)"/></g>
+<text x="160" y="222" fill="var(--acc)" font-weight="800">هر x فلش خودش را دارد ← تابع F(x)</text>
+</g><g transform="translate(-320,0)"><text x="480" y="22" font-weight="800" style="direction:ltr">∃y ∀x Loves(x, y)</text>
+<text x="480" y="42">یک نفر هست که همه دوستش دارند</text>
+<g font-size="28"><text x="380" y="90">🧑</text><text x="380" y="140">👩</text><text x="380" y="190">👨</text><text x="590" y="140">🌟</text></g>
+<g stroke-width="3" fill="none" stroke="var(--v)"><path d="M405 82 L565 130"/><path d="M405 132 L565 132"/><path d="M405 182 L565 136"/></g>
+<text x="480" y="222" fill="var(--v)" font-weight="800">یک y برای همه ← ثابت C</text>
+</g></g></svg>
+<figcaption>در شکل راست، <span class="f">∃y</span> بعد از <span class="f">∀x</span> آمده است. پس y می‌تواند برای هر x فرق کند و به جای y یک تابع از x می‌گذاریم. در شکل چپ، <span class="f">∃y</span> قبل از همه سورهای عمومی آمده است. پس y برای همه یکی است و به جایش یک ثابت تازه می‌گذاریم.</figcaption></div>
+<div class="box key"><p><b>اسکولم‌سازی</b> یعنی هر ∃ را حذف کنیم و متغیرش را با یک اسم تازه عوض کنیم. اگر آن ∃ داخل چند ∀ است، اسم تازه یک تابع از متغیرهای همان ∀هاست. اگر داخل هیچ ∀ای نیست، اسم تازه یک ثابت است. هر ∃ تابع یا ثابت جدای خودش را می‌گیرد.</p></div>
+
+<h3>پنج مرحله تبدیل، روی یک مثال شبیه کنکور</h3>
+<p style="text-align:center"><span class="f">∀x [ Student(x) ⇒ ( ∃y Reads(x,y) ∨ ¬∀z Knows(x,z) ) ]</span></p>
+<div class="player">
+<div class="stp"><p><b>مرحله ۱، حذف ⇔ و ⇒:</b> دقیقاً مثل منطق گزاره‌ای، <span class="f">α ⇒ β</span> را به <span class="f">¬α ∨ β</span> تبدیل می‌کنیم.</p><p style="text-align:center"><span class="f">∀x [ ¬Student(x) ∨ ∃y Reads(x,y) ∨ ¬∀z Knows(x,z) ]</span></p></div>
+<div class="stp"><p><b>مرحله ۲، بردن نقیض به داخل:</b> نقیض باید فقط روی محمول‌ها بنشیند. نقیضِ «برای همه z» می‌شود «وجود دارد z که نه».</p><p style="text-align:center"><span class="f">∀x [ ¬Student(x) ∨ ∃y Reads(x,y) ∨ ∃z ¬Knows(x,z) ]</span></p></div>
+<div class="stp"><p><b>مرحله ۳، جدا کردن اسم متغیرها:</b> اگر دو سور از یک اسم متغیر استفاده کرده باشند، اسم یکی را عوض می‌کنیم تا با هم قاطی نشوند. اینجا x و y و z از اول اسم‌های جدا دارند، پس تغییری لازم نیست.</p></div>
+<div class="stp"><p><b>مرحله ۴، اسکولم‌سازی:</b> هر دو ∃ داخل <span class="f">∀x</span> هستند، پس هر کدام یک تابع تازه از x می‌گیرند. y می‌شود <span class="f">f(x)</span> و z می‌شود <span class="f">g(x)</span>. دو ∃ متفاوت باید دو تابع متفاوت بگیرند.</p><p style="text-align:center"><span class="f">∀x [ ¬Student(x) ∨ Reads(x, f(x)) ∨ ¬Knows(x, g(x)) ]</span></p></div>
+<div class="stp"><p><b>مرحله ۵، حذف ∀ و پخش «یا» روی «و»:</b> حالا همه متغیرهای باقی‌مانده سور عمومی دارند، پس ∀ را می‌اندازیم و قرار می‌گذاریم که هر متغیر در کلاز یعنی «برای همه». اینجا «و»ای نداریم، پس یک کلاز به دست می‌آید:</p><p style="text-align:center"><span class="clause new">¬Student(x) ∨ Reads(x, f(x)) ∨ ¬Knows(x, g(x))</span></p></div>
+</div>
+<div class="box trap"><p>دو اشتباه رایج در گزینه‌های غلط این‌هاست: نوشتن <span class="f">f(x)</span> برای هر دو ∃، و باقی گذاشتن علامت ⇒ در جواب. هر دو فرم کلاز درست نیستند.</p></div>
+<div class="box trap"><p>ترتیب مرحله‌ها مهم است. باید ⇒ را قبل از بردن نقیض به داخل حذف کنی، چون ⇒ خودش یک نقیض پنهان دارد. همچنین باید اسم متغیرها را قبل از اسکولم‌سازی جدا کنی.</p></div>
+<div class="box trap"><p>جمله اسکولم‌شده با جمله اصلی <b>هم‌ارز نیست</b>. فقط این درست است که اگر یکی صدق‌پذیر باشد، دیگری هم صدق‌پذیر است. برای اثبات با تناقض همین کافی است، چون آنجا فقط می‌خواهیم بدانیم تناقض هست یا نه.</p></div>
+<details class="check"><summary>خودت امتحان کن: فرم کلاز <span class="f">∃x ∀y Likes(y, x)</span> چیست؟</summary>
+<p>جواب <span class="f">Likes(y, C)</span> است که در آن C یک ثابت تازه است. ∃x داخل هیچ ∀ای نیست، پس x با یک ثابت عوض می‌شود، نه با یک تابع.</p></details>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="part" id="s13">
+<h2><span class="n">۱۳</span>یکسان‌سازی</h2>
+<p><b>سوال شروع:</b> کلاز <span class="f">Student(Ali)</span> و کلاز <span class="f">¬Student(x) ∨ Reads(x)</span> را چطور رزولوشن کنیم، وقتی یکی Ali دارد و دیگری x؟</p>
+<p>جواب این است که به جای x مقدار Ali را بگذاریم تا دو لفظ دقیقاً یکی شوند. <b>یکسان‌سازی</b> یعنی پیدا کردن جانشینی برای متغیرها که دو عبارت را دقیقاً یکسان کند. جانشینی را این‌طور می‌نویسیم: <span class="f">{x/Ali}</span>، یعنی «به جای x بگذار Ali».</p>
+<h3>قاعده‌ها</h3>
+<ol class="steps">
+<li>دو عبارت را از چپ، آرگومان به آرگومان، کنار هم بگذار.</li>
+<li>هر جانشینی را که پیدا کردی، <b>همان لحظه</b> در همه بقیه آرگومان‌ها اعمال کن و بعد سراغ جفت بعدی برو.</li>
+<li>یک متغیر با هر عبارتی جور می‌شود، به شرطی که خود آن متغیر داخل آن عبارت نباشد.</li>
+<li>دو ثابت متفاوت با هم جور نمی‌شوند. دو تابع هم که اسمشان یا تعداد آرگومانشان فرق دارد جور نمی‌شوند.</li>
+<li>دو تابع هم‌نام فقط وقتی جور می‌شوند که آرگومان‌هایشان، جفت به جفت، جور شوند.</li>
+</ol>
+<div class="fig"><svg viewBox="0 0 600 120" role="img" aria-label="آزمون رخداد">
+<g font-size="18" text-anchor="middle" style="direction:ltr"><text x="110" y="45">x = F(x)</text><text x="300" y="45">= F(F(x))</text><text x="490" y="45">= F(F(F(x))) = …</text></g>
+<text x="300" y="95" font-size="15" text-anchor="middle" fill="var(--f)" font-weight="800">هیچ‌وقت تمام نمی‌شود، پس جور شدن شکست می‌خورد</text></svg>
+<figcaption>قاعده سوم را <b>آزمون رخداد</b> (occurs check) می‌گویند. اگر بخواهیم x را برابر F(x) بگذاریم، داخل F(x) دوباره x هست و این کار هیچ‌وقت تمام نمی‌شود.</figcaption></div>
+<div class="box why"><p>از بین همه جانشینی‌هایی که کار می‌کنند، یکسان‌سازی کمترین جانشینی لازم را انتخاب می‌کند. به این جانشینی «عمومی‌ترین یکسان‌ساز» (MGU) می‌گویند. پس متغیری را که لازم نیست مقدار بگیرد، بی‌دلیل مقدار نده.</p></div>
+
+<div class="q sim"><span class="tag">سوال شبیه کنکور</span>
+<p>کدام یک از سه زوج عبارت زیر قابل یکسان‌سازی (Unification) هستند؟ (حروف کوچک متغیر و حروف بزرگ ثابت هستند.)</p>
+<p><b>زوج اول:</b> <span class="f">S(x, H(x), y)</span> و <span class="f">S(F(z), H(F(A)), z)</span></p>
+<div class="player">
+<table class="ut"><thead><tr><th>جفت آرگومان</th><th>کار</th><th>جانشینی تا اینجا</th></tr></thead><tbody>
+<tr class="stp"><td>x , F(z)</td><td class="fa">x متغیر است، پس x می‌شود F(z).</td><td>{x/F(z)}</td></tr>
+<tr class="stp"><td>H(F(z)) , H(F(A))</td><td class="fa">آرگومان دوم سمت چپ H(x) بود که حالا H(F(z)) است. هر دو تابع H و بعد F هستند، پس z را با A جور می‌کنیم: z می‌شود A. این را در x هم اعمال می‌کنیم.</td><td>{x/F(A), z/A}</td></tr>
+<tr class="stp"><td>y , A</td><td class="fa">آرگومان سوم سمت راست z بود که حالا A است. y متغیر است، پس y می‌شود A.</td><td>{x/F(A), z/A, y/A}</td></tr>
+<tr class="stp"><td colspan="3" class="fa">همه آرگومان‌ها جور شدند، پس زوج اول <b class="T">یکسان‌سازی می‌شود</b>.</td></tr>
+</tbody></table></div>
+<p><b>زوج دوم:</b> <span class="f">T(K(u), L(u, M(v, w)))</span> و <span class="f">T(K(w), L(w, u))</span></p>
+<div class="player">
+<table class="ut"><thead><tr><th>جفت آرگومان</th><th>کار</th><th>جانشینی تا اینجا</th></tr></thead><tbody>
+<tr class="stp"><td>K(u) , K(w)</td><td class="fa">هر دو تابع K هستند، پس u و w باید یکی شوند. u را w می‌گذاریم.</td><td>{u/w}</td></tr>
+<tr class="stp"><td>w , w</td><td class="fa">داخل L، آرگومان اول سمت چپ u بود که حالا w است، و سمت راست هم w است. این دو از قبل یکی‌اند.</td><td>{u/w}</td></tr>
+<tr class="stp"><td>M(v, w) , w</td><td class="fa">آرگومان دوم سمت راست u بود که حالا w است. باید w را برابر <span class="f">M(v, w)</span> بگذاریم، ولی خود w داخل آن است. آزمون رخداد شکست می‌خورد.</td><td>شکست</td></tr>
+<tr class="stp"><td colspan="3" class="fa">پس زوج دوم <b class="F">یکسان‌سازی نمی‌شود</b>.</td></tr>
+</tbody></table></div>
+<p><b>زوج سوم:</b> <span class="f">Q(y, G(y, B))</span> و <span class="f">Q(A, G(z, z))</span></p>
+<div class="player">
+<table class="ut"><thead><tr><th>جفت آرگومان</th><th>کار</th><th>جانشینی تا اینجا</th></tr></thead><tbody>
+<tr class="stp"><td>y , A</td><td class="fa">y متغیر است، پس y می‌شود A.</td><td>{y/A}</td></tr>
+<tr class="stp"><td>A , z</td><td class="fa">داخل G، آرگومان اول سمت چپ y بود که حالا A است. z متغیر است، پس z می‌شود A.</td><td>{y/A, z/A}</td></tr>
+<tr class="stp"><td>B , A</td><td class="fa">آرگومان دوم سمت راست z بود که حالا A است. B و A دو ثابت متفاوت‌اند و جور نمی‌شوند.</td><td>شکست</td></tr>
+<tr class="stp"><td colspan="3" class="fa">پس زوج سوم <b class="F">یکسان‌سازی نمی‌شود</b>. دقت کن که این شکست از آزمون رخداد نیست، از دو ثابت متفاوت است.</td></tr>
+</tbody></table></div>
+<ol class="opts"><li>فقط زوج اول</li><li>فقط زوج‌های اول و سوم</li><li>فقط زوج دوم</li><li>هر سه زوج</li></ol>
+<p><b>جواب:</b> فقط زوج اول یکسان‌سازی می‌شود، پس <b>گزینه ۱</b>.</p>
+</div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="part" id="s14">
+<h2><span class="n">۱۴</span>رزولوشن مرتبه اول و «x را پیدا کن»</h2>
+<p><b>سوال شروع:</b> رزولوشن فقط بله یا نه می‌گوید. چطور بفهمیم «چه کسی» کتاب می‌خواند؟</p>
+<p>رزولوشن مرتبه اول همان رزولوشن گزاره‌ای است، با یک فرق: قبل از حذف جفت مخالف، دو لفظ را یکسان‌سازی می‌کنیم و جانشینی را روی کل کلاز تازه اعمال می‌کنیم. برای اینکه جواب «چه کسی» هم پیدا شود، به نقیض سوال یک لفظ کمکی به اسم <span class="f">Answer</span> اضافه می‌کنیم که جانشینی‌ها را با خودش تا آخر می‌برد.</p>
+<p>KB می‌گوید «هر دانشجویی کتاب می‌خواند» و «علی دانشجوست». سوال این است: «چه کسی کتاب می‌خواند؟»، یعنی <span class="f">∃w Reads(w)</span>.</p>
+<div class="player">
+<div class="stp"><p>کلازها را می‌نویسیم. نقیض سوال <span class="f">¬Reads(w)</span> است و لفظ <span class="f">Answer(w)</span> را کنارش می‌گذاریم:</p><p style="text-align:center"><span class="clause">¬Student(x) ∨ Reads(x)</span><span class="clause">Student(Ali)</span><span class="clause">¬Reads(w) ∨ Answer(w)</span></p></div>
+<div class="stp"><p><span class="f">Reads(x)</span> و <span class="f">¬Reads(w)</span> جفت مخالف‌اند، به شرطی که w و x یکی شوند. با جانشینی <span class="f">{w/x}</span> رزولوشن می‌کنیم:</p><p style="text-align:center"><span class="clause new">¬Student(x) ∨ Answer(x)</span></p></div>
+<div class="stp"><p><span class="f">¬Student(x)</span> و <span class="f">Student(Ali)</span> با جانشینی <span class="f">{x/Ali}</span> جفت مخالف می‌شوند:</p><p style="text-align:center"><span class="clause empty">Answer(Ali)</span></p></div>
+<div class="stp"><p>فقط لفظ Answer باقی مانده است. این یعنی اگر Answer را کنار بگذاریم به کلاز تهی رسیده‌ایم، پس سوال ثابت شد. مقدار داخل Answer هم جواب است: <b>علی کتاب می‌خواند</b>.</p></div>
+</div>
+<div class="box trap"><p>وقتی یک جمله شرطی به کلاز تبدیل می‌شود، شرط‌ها نقیض می‌شوند. پس اگر یکی از شرط‌ها خودش نقیض داشته باشد، در کلاز به یک لفظ <b>مثبت</b> تبدیل می‌شود. مثلاً <span class="f">∀x (¬A(x) ∧ B(x) ⇒ C(x))</span> می‌شود <span class="f">A(x) ∨ ¬B(x) ∨ C(x)</span>، که دو لفظ مثبت دارد و هورن نیست.</p></div>
+<div class="q sim"><span class="tag">سوال شبیه کنکور</span>
+<p>پایگاه دانش منطق مرتبه اول زیر را در نظر بگیرید. اگر هر جمله را به کلاز تبدیل کنیم، کدام جمله <b>horn clause نیست</b>؟</p>
+<ol class="opts"><li><span class="f">∀x [(Student(x) ∧ Rich(x)) ⇒ Happy(x)]</span></li><li><span class="f">∀x [(¬Busy(x) ∧ Student(x)) ⇒ Reads(x)]</span></li><li><span class="f">∀x [Lazy(x) ⇒ ¬Reads(x)]</span></li><li><span class="f">Student(Ali) ∧ Rich(Ali)</span></li></ol>
+<p><b>از کجا بفهمیم با چه ابزاری حل کنیم:</b> هر جمله را به کلاز ببر و لفظ‌های مثبت را بشمار.</p>
+<details class="check"><summary>دیدن حل کامل</summary>
+<ol class="steps">
+<li>گزینه ۱ می‌شود <span class="f">¬Student(x) ∨ ¬Rich(x) ∨ Happy(x)</span> که یک لفظ مثبت دارد و کلاز معین است.</li>
+<li>گزینه ۲ می‌شود <span class="f">Busy(x) ∨ ¬Student(x) ∨ Reads(x)</span>. نقیضِ <span class="f">¬Busy(x)</span> لفظ مثبت <span class="f">Busy(x)</span> است، پس این کلاز دو لفظ مثبت دارد و هورن نیست.</li>
+<li>گزینه ۳ می‌شود <span class="f">¬Lazy(x) ∨ ¬Reads(x)</span> که هیچ لفظ مثبتی ندارد. این کلاز هدف است و هورن هست.</li>
+<li>گزینه ۴ دو کلاز تک‌لفظی مثبت می‌دهد که هر کدام کلاز معین‌اند. جواب <b>گزینه ۲</b> است.</li>
+</ol></details></div>
+<div class="box key"><p>در بعضی سوال‌ها علامت <span class="f">⊢</span> می‌آید. <span class="f">KB ⊢ α</span> یعنی «α را می‌شود با یک روش استنتاج، مثلاً رزولوشن، از KB ثابت کرد». این با <span class="f">KB ⊨ α</span> فرق دارد که یعنی «α در همه تعبیرهایی که KB درست است، درست است». برای روشی که صحیح و کامل باشد، این دو دقیقاً یک چیزند، پس در عمل برای جواب دادن به <span class="f">⊢</span> هم می‌پرسی آیا α نتیجه منطقی KB است.</p></div>
+<div class="box why"><p>برای رزولوشن مرتبه اول هم همان سه سوال بخش ۹ را می‌پرسیم. این روش صحیح است و برای اثبات با تناقض کامل است. ولی برخلاف منطق گزاره‌ای ممکن است تمام نشود: اگر نتیجه منطقی برقرار باشد بالاخره ثابتش می‌کند، ولی اگر برقرار نباشد ممکن است تا ابد کلاز تازه بسازد.</p></div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section class="part" id="s15">
+<h2><span class="n">۱۵</span>تمرین مختلط آخر درس</h2>
+<p>این تمرین‌ها از نوع سوال‌های کنکورند ولی سوال واقعی کنکور نیستند. هدفشان این است که یاد بگیری از روی ظاهر سوال بفهمی کدام ابزار لازم است. اول خودت حل کن و بعد جواب را باز کن.</p>
+<details class="check"><summary>۱. آیا <span class="f">(P ⇒ Q) ∧ P ⊨ Q</span> برقرار است؟</summary>
+<p>بله. جمله سمت چپ فقط در کارتی درست است که P درست باشد و قول «اگر P آنگاه Q» هم نشکسته باشد، پس Q هم درست است. هیچ مثال نقضی وجود ندارد.</p>
+<div class="worlds" data-vars="pq" data-a="imp(p,q)&&p" data-b="q" data-plain="1"></div></details>
+<details class="check"><summary>۲. جمله <span class="f">(P ⇒ Q) ⇒ (Q ⇒ P)</span> بدیهی است، صدق‌پذیر است یا تناقض؟</summary>
+<p>صدق‌پذیر است ولی بدیهی نیست. در کارت <span class="f">P = F, Q = T</span>، تکه اول درست و تکه دوم نادرست است، پس کل جمله نادرست است. ولی در کارت‌های دیگر درست است.</p>
+<div class="worlds" data-vars="pq" data-a="imp(imp(p,q),imp(q,p))" data-plain="1"></div></details>
+<details class="check"><summary>۳. رزولوشن کلاز <span class="f">A ∨ ¬B ∨ C</span> با کلاز <span class="f">B ∨ D</span> چه کلازی می‌دهد؟</summary>
+<p>جواب <span class="f">A ∨ C ∨ D</span> است. جفت مخالف <span class="f">¬B</span> و <span class="f">B</span> حذف می‌شود و بقیه لفظ‌ها کنار هم می‌نشینند.</p></details>
+<details class="check"><summary>۴. رزولوشن کلاز <span class="f">¬A ∨ B</span> با کلاز <span class="f">¬B</span> چه نوع کلازی می‌دهد؟</summary>
+<p>نتیجه <span class="f">¬A</span> است که هیچ لفظ مثبتی ندارد. پس یک کلاز هدف است، یعنی هورن هست ولی معین نیست. این همان تله «معین با هورن، لزوماً معین نمی‌دهد» است.</p></details>
+<details class="check"><summary>۵. فرم کلاز <span class="f">∀x ∃y ∃z (Likes(x,y) ∧ Hates(x,z))</span> چیست؟</summary>
+<p>هر دو ∃ داخل ∀x هستند و دو ∃ متفاوت‌اند، پس y می‌شود <span class="f">f(x)</span> و z می‌شود <span class="f">g(x)</span>. بعد از حذف ∀، «و» دو کلاز جدا می‌سازد: <span class="f">Likes(x, f(x))</span> و <span class="f">Hates(x, g(x))</span>.</p></details>
+<details class="check"><summary>۶. آیا <span class="f">Knows(John, x)</span> و <span class="f">Knows(y, Mother(y))</span> یکسان‌سازی می‌شوند؟</summary>
+<p>بله. از جفت اول y می‌شود John. این را در بقیه اعمال می‌کنیم، پس آرگومان دوم سمت راست <span class="f">Mother(John)</span> می‌شود، و x برابر <span class="f">Mother(John)</span> می‌شود. جانشینی نهایی <span class="f">{y/John, x/Mother(John)}</span> است.</p></details>
+<details class="check"><summary>۷. اگر P و Q و R هر کدام به احتمال برابر درست یا نادرست باشند، احتمال درست بودن <span class="f">(P ∨ Q) ⇒ R</span> چقدر است؟</summary>
+<p>این همان جمله بخش ۳ است. جمله در ۵ کارت از ۸ کارت روشن است، پس احتمال <span class="f">5/8</span> است. جمله فقط در سه کارتی خاموش است که <span class="f">P ∨ Q</span> درست و R نادرست است.</p>
+<div class="worlds" data-vars="pqr" data-a="imp(p||q,r)" data-nosum="1"></div></details>
+<div class="box why"><p>چیزهایی که عمداً در این درس نیامده‌اند، چون در سوال‌های کنکور این بخش لازم نشده‌اند: اثبات ریاضی صحیح و کامل بودن، روش‌های DPLL و WalkSAT، دنیای Wumpus، فهرست بلند قاعده‌های استنتاج، و معناشناسی رسمی منطق مرتبه اول.</p></div>
+</section>
