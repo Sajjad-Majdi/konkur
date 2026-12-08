@@ -130,7 +130,8 @@ def check_content(A, reg_names):
             for f in ('title', 'channel', 'duration'):
                 if not v.get(f): errs.append('%s: video %d lacks %s' % (where, i, f))
             if v.get('lang') not in ('en', 'fa'): errs.append('%s: video %d lang must be en or fa' % (where, i))
-        for i, b in enumerate(p.get('review') or []):
+        # reviewFull: the long from-zero text kept under the recap cards («توضیح کامل از صفر»), checked like review
+        for i, b in enumerate((p.get('review') or []) + (p.get('reviewFull') or [])):
             t = b.get('type')
             if t not in REVIEW_TYPES: errs.append('%s: review block %d has unknown type %s' % (where, i, t)); continue
             for f in REVIEW_TYPES[t]:

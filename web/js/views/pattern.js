@@ -28,7 +28,7 @@ function vPattern(r) {
         <section class="sec ${col ? 'collapsed' : ''}" id="s-read">
           <div class="sec-hd"><h2>${p.rvc || p.rvk ? 'یادآوری سریع' : 'یادآوری'}</h2><span class="x">${p.rvk && !col ? `<button class="lnk tap" data-act="cquiz">خودآزمایی</button>` : ''}${rv.length ? `<button class="lnk tap" data-act="collapse">${col ? 'باز کردن' : 'بستن'}${ic('chd', 's')}</button>` : ''}</span></div>
           ${rv.length ? `<div class="collapsed-bar">${ic('book', 's')}${fa(nTxt)} بخش${nFig ? ` و ${fa(nFig)} شکل` : ''}<button class="lnk tap" data-act="collapse" style="margin-inline-start:auto">باز کردن</button></div>
-          ${p.rvk ? cardsHtml(rv, p.ls) : `<div class="paper${p.rvc ? ' cheat' : ''}">${rv.map(block).join('')}</div>`}` : ''}
+          ${p.rvk ? cardsHtml(rv, p.ls) : `<div class="paper${p.rvc ? ' cheat' : ''}">${rv.map(block).join('')}</div>`}${p.rvf ? `<details class="rv-full"><summary class="tap">${ic('book', 's')}توضیح کامل از صفر</summary><div class="paper">${p.rvf.map(block).join('')}</div></details>` : ''}` : ''}
           <div class="read-f">${s.read ? `<button class="btn ghost tap" data-act="goto" data-sec="ex">برو به مثال حل‌شده${ic('arl', 's')}</button>` : `<button class="btn tap" data-act="read-done">${ic('check', 's')}خواندم · برو به مثال</button>`}</div>
         </section>
 

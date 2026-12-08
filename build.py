@@ -77,6 +77,8 @@ def runtime_data(A, img_url):
         if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
+        if p.get('reviewFull'):
+            r['rvf'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['reviewFull']]
         pats.append(r)
     st = {}
     for c, s in A['selftests'].items():
@@ -329,7 +331,7 @@ def main():
     site = A['site']
     files['manifest.webmanifest'] = json.dumps({
         'name': site['brand'], 'short_name': 'کنکور ارشد', 'lang': 'fa', 'dir': 'rtl', 'start_url': './', 'scope': './',
-        'display': 'standalone', 'background_color': '#13151d', 'theme_color': '#13151d',
+        'display': 'standalone', 'background_color': '#e9eef7', 'theme_color': '#e9eef7',
         'icons': [{'src': 'icon.svg', 'sizes': 'any', 'type': 'image/svg+xml'},
                   {'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                   {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
