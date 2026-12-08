@@ -142,6 +142,8 @@ function testSheetNav(t) {
 }
 D.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
+  /* a plain link inside an action element (the recap card's «چرا؟») must still open */
+  const ln = e.target.closest('a[href]'); if (ln && !ln.dataset.act && a.contains(ln)) return;
   const act = a.dataset.act, v = a.dataset.v, r = ROUTE;
   if (act === 'reg-link') { if (!navigator.onLine) { e.preventDefault(); toast(`${ic('wifioff')}اینترنت وصل نیست و سایت سنجش باز نمی‌شود`); } return; }
   e.preventDefault();
