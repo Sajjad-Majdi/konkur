@@ -13,22 +13,22 @@ function vPattern(r) {
     : wrongIdx >= 0 ? `<a class="btn l tap" href="#/q/${p.pr[wrongIdx]}">${ic('retry', 's')}دوباره حل کردن سوال غلط</a>` : '';
   const tab = (k, n, lbl, done) => `<button class="stab tap ${done ? 'done' : ''}" data-act="goto" data-sec="${k}"><span class="b">${done ? ic('check', 's') : n}</span>${lbl}</button>`;
   const prDone = s.ans === s.tot;
-  const nTxt = rv.filter(b => b.type === 'text').length, nFig = rv.length - nTxt;
+  const nTxt = p.rvk ? rv.filter(b => b.type === 'card').length : rv.filter(b => b.type === 'text').length, nFig = p.rvk ? 0 : rv.length - nTxt;
   /* phone top bar names where back goes (the course), not the h1 right below it */
   return `<div class="view c-${p.c}">${tb('#/c/' + p.c, esc(cShort(p.c)))}
     <div class="pgrid">
       <div>
         <nav class="crumb"><a href="#/c/${p.c}">${esc(c.name)}</a>${ic('chl')}<span>الگوی ${fa(pos + 1)} از ${fa(list.length)}</span></nav>
         <header class="p-head"><h1>${esc(p.t)}</h1><div class="en">${esc(p.en)}</div>
-          <div class="meta"><span>${esc(p.f)}</span><span>${ic('clock', 's')}${hours(p.rank.hours)}</span>${sheetSecOf(p.id) ? `<a class="sh-link tap" href="#/s/${p.c}/${sheetSecOf(p.id)}">${ic('book', 's')}برگه مرور</a>` : ''}</div></header>
+          <div class="meta"><span>${esc(p.f)}</span><span>${ic('clock', 's')}${hours(p.rank.hours)}</span></div></header>
         <nav class="stabs" aria-label="بخش‌ها">${p.ls ? `<a class="stab tap" href="${p.ls.href}"><span class="b">${ic('book', 's')}</span>درسنامه</a>` : ''}${(p.vd || []).length ? tab('vid', ic('play', 's'), 'ویدیو', false) : ''}${tab('read', '۱', 'یادآوری', s.read)}${tab('ex', '۲', 'مثال حل‌شده', s.ex)}${tab('pr', '۳', `تمرین ${fa(s.ans)} از ${fa(s.tot)}`, prDone)}</nav>
 
         ${(p.vd || []).length ? `<section class="sec" id="s-vid"><div class="sec-hd"><h2>ویدیوی کوتاه</h2></div>${p.vd.map(v => UI.vid === v.id ? vidFrame(v) : vidCard(v)).join('')}</section>` : ''}
 
         <section class="sec ${col ? 'collapsed' : ''}" id="s-read">
-          <div class="sec-hd"><h2>${p.rvc ? 'یادآوری سریع' : 'یادآوری'}</h2><span class="x">${rv.length ? `<button class="lnk tap" data-act="collapse">${col ? 'باز کردن' : 'بستن'}${ic('chd', 's')}</button>` : ''}</span></div>
+          <div class="sec-hd"><h2>${p.rvc || p.rvk ? 'یادآوری سریع' : 'یادآوری'}</h2><span class="x">${p.rvk && !col ? `<button class="lnk tap" data-act="cquiz">خودآزمایی</button>` : ''}${rv.length ? `<button class="lnk tap" data-act="collapse">${col ? 'باز کردن' : 'بستن'}${ic('chd', 's')}</button>` : ''}</span></div>
           ${rv.length ? `<div class="collapsed-bar">${ic('book', 's')}${fa(nTxt)} بخش${nFig ? ` و ${fa(nFig)} شکل` : ''}<button class="lnk tap" data-act="collapse" style="margin-inline-start:auto">باز کردن</button></div>
-          <div class="paper${p.rvc ? ' cheat' : ''}">${rv.map(block).join('')}</div>` : ''}
+          ${p.rvk ? cardsHtml(rv, p.ls) : `<div class="paper${p.rvc ? ' cheat' : ''}">${rv.map(block).join('')}</div>`}` : ''}
           <div class="read-f">${s.read ? `<button class="btn ghost tap" data-act="goto" data-sec="ex">برو به مثال حل‌شده${ic('arl', 's')}</button>` : `<button class="btn tap" data-act="read-done">${ic('check', 's')}خواندم · برو به مثال</button>`}</div>
         </section>
 

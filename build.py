@@ -73,6 +73,7 @@ def runtime_data(A, img_url):
         if p.get('rank'): r['rank'] = p['rank']
         if p.get('lesson'): r['ls'] = p['lesson']
         if p.get('reviewStyle') == 'cheat': r['rvc'] = 1
+        if p.get('reviewStyle') == 'cards': r['rvk'] = 1
         if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
@@ -367,7 +368,7 @@ def main():
     rvb = [b for p in A['patterns'] for b in (p.get('review') or [])]
     print('reviews: %d of %d patterns, %d blocks (text %d, svg %d, img %d)' % (
         sum(1 for p in A['patterns'] if p.get('review')), len(A['patterns']), len(rvb),
-        *(sum(1 for b in rvb if b['type'] == t) for t in ('text', 'svg', 'img'))))
+        *(sum(1 for b in rvb if b['type'] == t) for t in ('text', 'svg', 'img'))))  # recap cards are counted as none of these
     print('cheat sheets: %s' % (', '.join('%s %d sections %d blocks' % (c, len(s['sections']), sum(len(x['blocks']) for x in s['sections']))
                                           for c, s in A['sheets'].items()) or 'none'))
     print('review images: %d, %d KB total' % (len(images), sum(images.values()) // 1024))

@@ -45,7 +45,7 @@ function vCourse(r) {
       <div class="nm"><nav class="crumb"><a href="#/courses">درس‌ها</a>${ic('chl')}</nav><h1>${esc(c.name)}</h1><div class="en">${esc(c.en || '')}</div>
         <div class="left">${ic('clock', 's')}${s.left ? `${hours(s.left)} مانده از ${fa(s.hrs)}` : 'همه الگوها تمام شد'}</div></div>
       <div class="c-acts">${nx ? `<a class="btn l tap" href="#/p/${nx.id}${nxs.started ? '/' + nxs.stage : ''}">${nxs.started ? 'ادامه' : 'شروع'} · ${esc(nx.t)}${ic('arl', 's')}</a>` : ''}
-        ${SHEET[c.id] ? `<a class="btn l ghost tap" href="#/s/${c.id}">${ic('book', 's')}برگه مرور</a>` : ''}</div>
+        ${nx && nx.ls ? `<a class="btn l ghost tap" href="${nx.ls.href}">${ic('book', 's')}درسنامه</a>` : ''}</div>
     </section>
     <div class="cgrid">
       <section class="plist">${rows}</section>

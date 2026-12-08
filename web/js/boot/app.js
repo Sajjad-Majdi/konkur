@@ -34,13 +34,12 @@ function vPill(r) {
 }
 
 /* ---------- router ---------- */
-const VIEWS = { plan: vPlan, home: vHome, courses: vCourses, course: vCourse, sheet: vSheet, pattern: vPattern, solve: vSolve, pdone: vPdone, test: vTest, result: vResult, exam: vExam };
+const VIEWS = { plan: vPlan, home: vHome, courses: vCourses, course: vCourse, pattern: vPattern, solve: vSolve, pdone: vPdone, test: vTest, result: vResult, exam: vExam };
 function parse() {
   const raw = location.hash.replace(/^#\/?/, '').split('?')[0], a = raw.split('/').filter(Boolean);
   if (!a.length) return { name: 'home' };
   if (a[0] === 'courses') return { name: 'courses' };
   if (a[0] === 'c' && COURSE[a[1]] && COURSE[a[1]].hasContent) return { name: 'course', cid: a[1] };
-  if (a[0] === 's' && SHEET[a[1]] && COURSE[a[1]] && COURSE[a[1]].hasContent) return { name: 'sheet', cid: a[1], sec: a[2] };
   if (a[0] === 'p' && PAT[a[1]]) {
     if (a[2] === 'q') return { name: 'solve', pid: a[1], idx: Math.max(0, +a[3] || 0) };
     if (a[2] === 'done') return { name: 'pdone', pid: a[1] };
@@ -155,6 +154,8 @@ D.addEventListener('click', e => {
     case 'goto': goto(a.dataset.sec); try { history.replaceState(null, '', `#/p/${r.pid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'sh-go': goto(a.dataset.sec); try { history.replaceState(null, '', `#/s/${r.cid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'vid-play': if (!navigator.onLine) { toast(`${ic('wifioff')}اینترنت وصل نیست و ویدیو پخش نمی‌شود`); break; } UI.vid = v; render(); break;
+    case 'cquiz': { const g = $('.rcgrid'); if (g) { const on = g.classList.toggle('quiz'); $$('.rc', g).forEach(c => c.classList.remove('rev')); a.classList.toggle('on', on); } break; }
+    case 'crev': if (a.closest('.rcgrid.quiz')) a.classList.toggle('rev'); break;
     case 'collapse': if (S.rv[r.pid]) delete S.rv[r.pid]; else S.rv[r.pid] = 1; save(); render(); break;
     case 'read-done': S.rd[r.pid] = 1; save(); render(); goto('ex'); break;
     case 'ex-done': S.exd[r.pid] = 1; S.rd[r.pid] = 1; save(); render(); goto('pr'); break;

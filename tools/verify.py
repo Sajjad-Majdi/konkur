@@ -15,7 +15,7 @@ from verify_ai import ai_new_checks  # noqa: E402  (AI gap round: CSP structure,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 IMG_WARN = 150 * 1024
-REVIEW_TYPES = {'text': ('html',), 'img': ('src', 'alt'), 'svg': ('name',)}
+REVIEW_TYPES = {'text': ('html',), 'img': ('src', 'alt'), 'svg': ('name',), 'group': ('title',), 'card': ('kind', 'title')}
 
 
 def rd_json(path):
@@ -136,6 +136,14 @@ def check_content(A, reg_names):
             for f in REVIEW_TYPES[t]:
                 if f not in b: errs.append('%s: review block %d (%s) lacks %s' % (where, i, t, f))
             if t == 'svg' and b.get('name') not in reg_names['fig']: errs.append('%s: review svg %s is not a registered figure' % (where, b.get('name')))
+            if t == 'card':  # recap card: one glance only (rule <= 24 words, trap <= 12, a picture for every picture card)
+                k = b.get('kind')
+                if k not in ('pic', 'formula', 'table'): errs.append('%s: card %d has unknown kind %s' % (where, i, k))
+                if k == 'pic' and b.get('fig') not in reg_names['fig']: errs.append('%s: card %d picture %s is not a registered figure' % (where, i, b.get('fig')))
+                if k == 'table' and not b.get('rows'): errs.append('%s: table card %d has no rows' % (where, i))
+                if len(re.sub('<[^>]+>', '', b.get('rule', '')).split()) > 24: errs.append('%s: card %d rule is over 24 words' % (where, i))
+                if len(re.sub('<[^>]+>', '', b.get('trap', '')).split()) > 12: errs.append('%s: card %d trap is over 12 words' % (where, i))
+                if b.get('unit') and not p.get('lesson'): errs.append('%s: card %d links a lesson unit but the pattern has no lesson' % (where, i))
             if t == 'img' and 'src' in b:
                 src = b['src']
                 if not re.match(r'^img/[a-z0-9]+/[A-Za-z0-9._-]+\.(webp|png|jpg|jpeg|svg)$', src):
