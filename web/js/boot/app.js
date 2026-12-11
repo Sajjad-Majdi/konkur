@@ -155,7 +155,6 @@ D.addEventListener('click', e => {
     case 'close-sheet': closeSheet(); break;
     case 'goto': goto(a.dataset.sec); try { history.replaceState(null, '', `#/p/${r.pid}/${a.dataset.sec}`); } catch (x) { } break;
     case 'sh-go': goto(a.dataset.sec); try { history.replaceState(null, '', `#/s/${r.cid}/${a.dataset.sec}`); } catch (x) { } break;
-    case 'vid-play': if (!navigator.onLine) { toast(`${ic('wifioff')}اینترنت وصل نیست و ویدیو پخش نمی‌شود`); break; } UI.vid = v; render(); break;
     case 'cquiz': { const g = $('.rcgrid'); if (g) { const on = g.classList.toggle('quiz'); $$('.rc', g).forEach(c => c.classList.remove('rev')); a.classList.toggle('on', on); } break; }
     case 'crev': if (a.closest('.rcgrid.quiz')) a.classList.toggle('rev'); break;
     case 'collapse': if (S.rv[r.pid]) delete S.rv[r.pid]; else S.rv[r.pid] = 1; save(); render(); break;

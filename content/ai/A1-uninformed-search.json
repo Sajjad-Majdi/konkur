@@ -128,21 +128,5 @@
         "هر جا DFS وارد شود در هزارتوی نامتناهی ممکن است تا ابد در یک شاخه برود ← گزینه‌های ۱ و ۳ و ۴ رد ← <b>گزینه ۲</b>"
       ]
     }
-  ],
-  "video": [
-    {
-      "id": "Y85ECk_H3h4",
-      "title": "Iterative Deepening",
-      "channel": "John Levine",
-      "lang": "en",
-      "duration": "3:40"
-    },
-    {
-      "id": "dRMvK76xQJI",
-      "title": "Uniform Cost Search",
-      "channel": "John Levine",
-      "lang": "en",
-      "duration": "10:22"
-    }
   ]
 }

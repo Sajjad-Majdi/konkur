@@ -9,29 +9,6 @@
     "repeat": "۵ از ۵",
     "hours": 2.5
   },
-  "video": [
-    {
-      "id": "_e64FiDWvqs",
-      "title": "Constraint Satisfaction: introduction",
-      "channel": "John Levine",
-      "lang": "en",
-      "duration": "7:02"
-    },
-    {
-      "id": "MxcLwjImk04",
-      "title": "MRV and LCV Explained | CSP Heuristics That Actually Matter",
-      "channel": "Algorithms and AI",
-      "lang": "en",
-      "duration": "7:04"
-    },
-    {
-      "id": "4cCS8rrYT14",
-      "title": "Constraint Satisfaction: the AC-3 algorithm",
-      "channel": "John Levine",
-      "lang": "en",
-      "duration": "8:42"
-    }
-  ],
   "lesson": {
     "href": "lessons/csp",
     "title": "درسنامه",

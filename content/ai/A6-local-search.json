@@ -9,22 +9,6 @@
     "repeat": "۴ از ۵",
     "hours": 1
   },
-  "video": [
-    {
-      "id": "kOFBnKDGtJM",
-      "title": "Hill Climbing - Georgia Tech",
-      "channel": "Udacity",
-      "lang": "en",
-      "duration": "2:10"
-    },
-    {
-      "id": "Dp1irQX-c0Q",
-      "title": "Simulated Annealing - Georgia Tech",
-      "channel": "Udacity",
-      "lang": "en",
-      "duration": "3:44"
-    }
-  ],
   "review": [
     {
       "type": "text",

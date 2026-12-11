@@ -125,11 +125,13 @@ def check_content(A, reg_names):
         for q in local - set(used): errs.append('%s: question %s is neither example nor practice' % (where, q))
         if p.get('table') and p['table'] not in reg_names['table']: errs.append('%s: unknown table %s' % (where, p['table']))
         if p.get('tool') and p['tool'] not in reg_names['tool']: errs.append('%s: unknown tool %s' % (where, p['tool']))
-        for i, v in enumerate(p.get('video') or []):
-            if not re.match(r'^[A-Za-z0-9_-]{11}$', str(v.get('id', ''))): errs.append('%s: video %d has a bad YouTube id' % (where, i))
-            for f in ('title', 'channel', 'duration'):
-                if not v.get(f): errs.append('%s: video %d lacks %s' % (where, i, f))
-            if v.get('lang') not in ('en', 'fa'): errs.append('%s: video %d lang must be en or fa' % (where, i))
+        if p.get('video'): errs.append('%s: YouTube videos were removed from the site (Sajjad, 2026-12-11); use lessonVideo' % where)
+        lv = p.get('lessonVideo')
+        if lv:
+            name = str(lv.get('href', ''))[len('lessons/'):]
+            if not str(lv.get('href', '')).startswith('lessons/') or not os.path.isfile(os.path.join(os.path.dirname(CONTENT), 'videos', name + '.html')):
+                errs.append('%s: lessonVideo %s has no videos/<name>.html' % (where, lv.get('href')))
+            if not lv.get('title'): errs.append('%s: lessonVideo lacks title' % where)
         # reviewFull: the long from-zero text kept under the recap cards («توضیح کامل از صفر»), checked like review
         for i, b in enumerate((p.get('review') or []) + (p.get('reviewFull') or [])):
             t = b.get('type')

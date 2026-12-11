@@ -21,9 +21,7 @@ function vPattern(r) {
         <nav class="crumb"><a href="#/c/${p.c}">${esc(c.name)}</a>${ic('chl')}<span>الگوی ${fa(pos + 1)} از ${fa(list.length)}</span></nav>
         <header class="p-head"><h1>${esc(p.t)}</h1><div class="en">${esc(p.en)}</div>
           <div class="meta"><span>${esc(p.f)}</span><span>${ic('clock', 's')}${hours(p.rank.hours)}</span></div></header>
-        <nav class="stabs" aria-label="بخش‌ها">${p.ls ? `<a class="stab tap" href="${p.ls.href}"><span class="b">${ic('book', 's')}</span>درسنامه</a>` : ''}${(p.vd || []).length ? tab('vid', ic('play', 's'), 'ویدیو', false) : ''}${tab('read', '۱', 'یادآوری', s.read)}${tab('ex', '۲', 'مثال حل‌شده', s.ex)}${tab('pr', '۳', `تمرین ${fa(s.ans)} از ${fa(s.tot)}`, prDone)}</nav>
-
-        ${(p.vd || []).length ? `<section class="sec" id="s-vid"><div class="sec-hd"><h2>ویدیوی کوتاه</h2></div>${p.vd.map(v => UI.vid === v.id ? vidFrame(v) : vidCard(v)).join('')}</section>` : ''}
+        <nav class="stabs" aria-label="بخش‌ها">${p.lv ? `<a class="stab tap" href="${p.lv.href}"><span class="b">${ic('play', 's')}</span>ویدیو</a>` : ''}${p.ls ? `<a class="stab tap" href="${p.ls.href}"><span class="b">${ic('book', 's')}</span>درسنامه</a>` : ''}${tab('read', '۱', 'یادآوری', s.read)}${tab('ex', '۲', 'مثال حل‌شده', s.ex)}${tab('pr', '۳', `تمرین ${fa(s.ans)} از ${fa(s.tot)}`, prDone)}</nav>
 
         <section class="sec ${col ? 'collapsed' : ''}" id="s-read">
           <div class="sec-hd"><h2>${p.rvc || p.rvk ? 'یادآوری سریع' : 'یادآوری'}</h2><span class="x">${p.rvk && !col ? `<button class="lnk tap" data-act="cquiz">خودآزمایی</button>` : ''}${rv.length ? `<button class="lnk tap" data-act="collapse">${col ? 'باز کردن' : 'بستن'}${ic('chd', 's')}</button>` : ''}</span></div>
@@ -49,14 +47,6 @@ function vPattern(r) {
         ${np ? `<a class="nextp tap c-${np.c}" href="#/p/${np.id}"><span class="k">الگوی بعدی</span><i class="dot"></i><b>${esc(np.t)}</b><span class="c">${esc(cShort(np.c))}</span>${ic('arl', 's')}</a>` : ''}
       </div>
     </div></div>`;
-}
-const YT_EMBED = 'https://www.youtube-nocookie.com/embed/', YT_WATCH = 'https://www.youtube.com/watch?v=';
-function vidCard(v) {
-  return `<button class="vid tap" data-act="vid-play" data-v="${v.id}"><span class="vp">${ic('play')}</span><span class="vb"><span class="vt" dir="auto">${esc(v.title)}</span><span class="vm"><span dir="auto">${esc(v.channel)}</span><span>${fa(v.duration)}</span><span>${v.lang === 'fa' ? 'فارسی' : 'انگلیسی'}</span></span></span></button>`;
-}
-function vidFrame(v) {
-  return `<div class="vid-f"><iframe src="${YT_EMBED}${v.id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="vid-ft"><span class="vm" dir="auto">${esc(v.channel)}</span><a class="lnk tap" href="${YT_WATCH}${v.id}" target="_blank" rel="noopener">باز کردن در یوتیوب${ic('ext', 's')}</a></div>`;
 }
 function vPdone(r) {
   const p = PAT[r.pid], s = pst(p.id), m = heroModel();

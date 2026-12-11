@@ -9,15 +9,6 @@
     "repeat": "۵ سوال در ۱۴۰۵",
     "hours": 2
   },
-  "video": [
-    {
-      "id": "pBkAqAGr1vw",
-      "title": "Decision Tree in 3 Minutes: Entropy, Information Gain and the First Question",
-      "channel": "Gradient Notes",
-      "lang": "en",
-      "duration": "2:50"
-    }
-  ],
   "lesson": {
     "href": "lessons/ml-agents",
     "title": "درسنامه",

@@ -137,21 +137,5 @@
         "نکته — دقیق‌تر بگوییم میانه کلیدها از درختی که بر اساس اولویت مرتب است درنمی‌آید و یک درخت متوازن دوم بر اساس کلید لازم است؛ ولی گزینه ۴ تنها ترکیبی است که همه عمل‌ها را لگاریتمی می‌کند و کلید سنجش هم ۴ است"
       ]
     }
-  ],
-  "video": [
-    {
-      "id": "0wPlzMU-k00",
-      "title": "Heaps in 3 minutes — Intro",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "3:29"
-    },
-    {
-      "id": "MiyLo8adrWw",
-      "title": "Linear Time BuildHeap",
-      "channel": "Algorithms with Attitude",
-      "lang": "en",
-      "duration": "5:20"
-    }
   ]
 }

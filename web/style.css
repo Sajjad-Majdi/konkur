@@ -439,9 +439,24 @@ a.dc:hover { background: color-mix(in srgb, var(--raised) 65%, var(--sunken)); }
 .c-head .btn { max-width: 100%; white-space: normal; height: auto; min-height: 50px; padding-block: 8px; text-align: center; line-height: 1.6; }
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
 .plist { display: flex; flex-direction: column; }
-.prow2 { display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px 70px 120px; gap: 14px; align-items: center; padding: 13px 14px; border-radius: 12px; }
+.prow2 { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px 70px 120px; gap: 14px; align-items: center; padding: 13px 14px; border-radius: 12px; transition: background-color .18s, transform .12s var(--ease); }
 .prow2 + .prow2 { box-shadow: 0 -1px 0 var(--line); }
 .prow2:hover { background: var(--surface); }
+.prow2:has(> .row-a:active) { transform: scale(.985); }
+/* the whole row is one link; the marks sit above it as their own links */
+.prow2 .row-a { position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
+.prow2 .row-a:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
+.prow2 > :not(.row-a) { position: relative; z-index: 1; pointer-events: none; }
+.prow2 .mks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.prow2 .mk-b { pointer-events: auto; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 9px; border-radius: 13px; font-size: 12.5px; font-weight: 600; color: var(--c); background: var(--cs); border: 1px solid transparent; }
+.prow2 .mk-b .ic { width: 13px; height: 13px; }
+/* a thumb-sized hit area around the small pill */
+.prow2 .mk-b { position: relative; }
+.prow2 .mk-b::before { content: ''; position: absolute; inset: -9px -3px; }
+.prow2 .mk-b:hover { border-color: var(--c); background: var(--raised); }
+.prow2 .mk-b:active { transform: scale(.94); }
+.prow2 .mk-b:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.prow2.cur .mk-b { background: var(--raised); }
 .prow2 .o { font-size: 13px; font-weight: 800; color: var(--ink-3); width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--sunken); }
 .prow2.done .o { background: var(--c); color: var(--on-c); }
 .prow2.cur { background: var(--cs); box-shadow: none; }
@@ -1084,22 +1099,6 @@ pre.code{direction:ltr;text-align:left;margin:10px 0 2px;padding:10px 12px;borde
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
-
-/* ---------- short video (pattern page) ---------- */
-.vid { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--sh-2); color: var(--ink); font: inherit; text-align: start; cursor: pointer; transition: border-color .2s var(--ease), transform .2s var(--ease); }
-.vid + .vid, .vid-ft + .vid, .vid + .vid-f { margin-top: 10px; }
-.vid:hover { border-color: var(--line-2); }
-.vid:active { transform: scale(.99); }
-.vid .vp { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--on-c); }
-.vid .vp svg { width: 20px; height: 20px; margin-inline-end: -2px; }
-.vid .vb { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
-.vid .vt { font-weight: 700; font-size: 14.5px; line-height: 1.5; text-align: right; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vm { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--ink-3); }
-.vid .vm > span + span::before { content: '·'; margin-inline-end: 10px; color: var(--ink-3); }
-.vid-f { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-l); overflow: hidden; background: var(--sunken); border: 1px solid var(--line); box-shadow: var(--sh-2); }
-.vid-f iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.vid-ft { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-.vid-ft .lnk { margin-inline-start: auto; }
 
 /* ---------- cheat sheet («برگه مرور», #/s/<course>) ---------- */
 .c-acts { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }

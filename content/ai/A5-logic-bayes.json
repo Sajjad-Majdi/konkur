@@ -14,29 +14,6 @@
     "repeat": "۴ از ۵",
     "hours": 3
   },
-  "video": [
-    {
-      "id": "PBYCOgjkcMU",
-      "title": "[Logic] Entailment",
-      "channel": "TrevTutor",
-      "lang": "en",
-      "duration": "6:02"
-    },
-    {
-      "id": "0mOFP2WPQXg",
-      "title": "What is a Bayesian network",
-      "channel": "easy learning",
-      "lang": "en",
-      "duration": "2:13"
-    },
-    {
-      "id": "7B3cDe39lwY",
-      "title": "Conditional Independence",
-      "channel": "MIT OpenCourseWare",
-      "lang": "en",
-      "duration": "2:45"
-    }
-  ],
   "reviewStyle": "cards",
   "review": [
     {
@@ -399,5 +376,9 @@
         "هموارسازی لاپلاس (یک واحد به هر شمارش) همین مشکل صفر را درست می‌کند"
       ]
     }
-  ]
+  ],
+  "lessonVideo": {
+    "href": "lessons/ehtemal-bayes-video",
+    "title": "ویدیو: احتمال و شبکه بیزی"
+  }
 }

@@ -161,21 +161,5 @@
         "چهار دور یعنی $\\log_2 16=4$ مقایسه ← <b>گزینه ۳</b>"
       ]
     }
-  ],
-  "video": [
-    {
-      "id": "wiNfjkMDl3A",
-      "title": "Quick Select Algorithm Visualized (and how it compares to Quick Sort!)",
-      "channel": "AlgosWithMichael",
-      "lang": "en",
-      "duration": "6:12"
-    },
-    {
-      "id": "Pes0SR6Ucrs",
-      "title": "The Medians of Medians algorithm, explained intuitively",
-      "channel": "shuang",
-      "lang": "en",
-      "duration": "4:21"
-    }
   ]
 }

@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+# our code videos (one offline HTML each, ~10 MB): kept out of git, copied into docs/lessons/ by build.py
+videos/
+docs/lessons/*-video.html

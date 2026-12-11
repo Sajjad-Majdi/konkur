@@ -9,43 +9,6 @@
     "repeat": "۴ از ۵",
     "hours": 3
   },
-  "video": [
-    {
-      "id": "HZ5YTanv5QE",
-      "title": "Breadth-first search in 4 minutes",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "3:59"
-    },
-    {
-      "id": "Urx87-NMm6c",
-      "title": "Depth-first search in 4 minutes",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "4:00"
-    },
-    {
-      "id": "_lHSawdgXpI",
-      "title": "Dijkstra's algorithm in 3 minutes",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "2:45"
-    },
-    {
-      "id": "cplfcGZmX7I",
-      "title": "Prim's algorithm in 2 minutes",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "2:16"
-    },
-    {
-      "id": "71UQH7Pr9kU",
-      "title": "Kruskal's algorithm in 2 minutes",
-      "channel": "Michael Sambol",
-      "lang": "en",
-      "duration": "1:49"
-    }
-  ],
   "review": [
     {
       "type": "text",

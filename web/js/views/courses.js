@@ -22,6 +22,8 @@ function vCourses() {
 }
 function lastTest(c) { const t = S.test[c]; return t && Array.isArray(t.h) && t.h.length ? t.h[t.h.length - 1] : (t && typeof t.last === 'number' ? { pct: t.last, t: t.at ? isoOf(t.at) : null } : null); }
 const testPct = r => r.pct != null ? r.pct : (3 * r.c - r.w) / (3 * r.n) * 100;
+/* a topic's own video and lesson: small marks that open them directly (Sajjad, 2026-12-11) */
+const marks = p => p.lv || p.ls ? `<span class="mks">${p.lv ? `<a class="mk-b tap" href="${p.lv.href}">${ic('play', 's')}ویدیو</a>` : ''}${p.ls ? `<a class="mk-b tap" href="${p.ls.href}">${ic('book', 's')}درسنامه</a>` : ''}</span>` : '';
 function vCourse(r) {
   const c = COURSE[r.cid], s = cst(c.id), list = byRank(c.id);
   const ids = SELFTEST[c.id] || [], n = ids.length, last = lastTest(c.id);
@@ -31,10 +33,10 @@ function vCourse(r) {
     const wrong = p.pr.filter(q => answered(q) && !firstOk(q) && !fixedQ(q)).length;
     const stt = ps.done ? (wrong ? `<span class="st bad">${ic('x', 's')}${fa(wrong)} غلط</span>` : `<span class="st ok">${ic('check', 's')}${fa(ps.right)} از ${fa(ps.tot)} درست</span>`)
       : ps.started ? `<span class="st ${cur ? 'cur' : ''}">${STG[ps.stage]}</span>` : '<span class="st"></span>';
-    return `<a class="prow2 tap ${ps.done ? 'done' : ''} ${cur ? 'cur' : ''}" href="#/p/${id}${cur && ps.started ? '/' + ps.stage : ''}">
+    return `<div class="prow2 ${ps.done ? 'done' : ''} ${cur ? 'cur' : ''}"><a class="row-a" href="#/p/${id}${cur && ps.started ? '/' + ps.stage : ''}" aria-label="${esc(p.t)}"></a>
       <span class="o">${ps.done ? ic('check', 's') : fa(i + 1)}</span>
-      <span class="tt-w"><span class="tt">${esc(p.t)}</span><span class="en">${esc(p.en)}</span>${p.w && TOOLNAME[p.w] ? `<span class="tl">${ic('tool', 's')}${TOOLNAME[p.w]}</span>` : ''}</span>
-      <span class="fq">${freq(p)}</span><span class="hrs">${hours(p.rank.hours)}</span>${stt}</a>`;
+      <span class="tt-w"><span class="tt">${esc(p.t)}</span><span class="en">${esc(p.en)}</span>${p.w && TOOLNAME[p.w] ? `<span class="tl">${ic('tool', 's')}${TOOLNAME[p.w]}</span>` : ''}${marks(p)}</span>
+      <span class="fq">${freq(p)}</span><span class="hrs">${hours(p.rank.hours)}</span>${stt}</div>`;
   }).join('');
   const cw = weak().filter(q => Q[q].c === c.id);
   const tday = LP.find(d => d.tests && d.tests.includes(c.id));

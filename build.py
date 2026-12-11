@@ -19,6 +19,7 @@ import verify  # noqa: E402
 WEB = os.path.join(ROOT, 'web')
 FONTS = os.path.join(ROOT, 'fonts')
 LESSONS = os.path.join(ROOT, 'lessons')
+VIDEOS = os.path.join(ROOT, 'videos')   # our code videos: one offline HTML each, served as lessons/<name>
 DOCS = os.path.join(ROOT, 'docs')
 EXE_DIR = os.path.normpath(os.path.join(ROOT, '..', 'Executables'))
 EXE = os.path.join(EXE_DIR, 'konkur-notebook.html')
@@ -74,7 +75,7 @@ def runtime_data(A, img_url):
         if p.get('lesson'): r['ls'] = p['lesson']
         if p.get('reviewStyle') == 'cheat': r['rvc'] = 1
         if p.get('reviewStyle') == 'cards': r['rvk'] = 1
-        if p.get('video'): r['vd'] = [{k: v[k] for k in ('id', 'title', 'channel', 'lang', 'duration')} for v in p['video']]
+        if p.get('lessonVideo'): r['lv'] = p['lessonVideo']
         if p.get('review'):
             r['rv'] = [dict(b, src=img_url(b['src'])) if b['type'] == 'img' else b for b in p['review']]
         if p.get('reviewFull'):
@@ -194,6 +195,14 @@ def lesson_pages():
     return out
 
 
+# ---------------- code videos (videos/<name>.html: a timed page with its audio inside, ~10 MB each) ----------------
+def video_pages():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(VIDEOS, '*.html'))):
+        out['lessons/' + os.path.basename(f)] = rd(f, 'rb')
+    return out
+
+
 # ---------------- icons (PNG written with zlib only) ----------------
 def _png(w, h, px):
     raw = b''.join(b'\x00' + bytes(px[y * w * 4:(y + 1) * w * 4]) for y in range(h))
@@ -307,8 +316,6 @@ def main():
         print('ERRORS'); [print(' ', e) for e in errs]; sys.exit(1)
     images.update(sheet_imgs)
     links = [A['reg']['exam']['registration']['url']] if A['reg']['exam'].get('registration', {}).get('url') else []
-    # YouTube videos load only when the user presses play (or opens the link); nothing loads with the page
-    links += ['https://www.youtube-nocookie.com/embed/', 'https://www.youtube.com/watch?v=']
 
     # ---- single offline file ----
     def data_uri(src):
@@ -343,12 +350,14 @@ def main():
     files['icon-maskable-512.png'] = icon_png(512, maskable=True)
     for src in sorted(images): files[src] = rd(os.path.join(verify.CONTENT, *src.split('/')), 'rb')
     files.update(lesson_pages())
+    vids = video_pages()   # big: cached only when opened, never precached
+    files.update(vids)
     files['.nojekyll'] = b''
     h = hashlib.sha256(SW.encode('utf-8'))   # a change to the worker code also renames the cache
     for n in sorted(files): h.update(n.encode()); h.update(files[n])
     digest = h.hexdigest()[:12]
     # lesson pages are served at their clean URL (the host redirects *.html there; a redirected response cannot answer a navigation)
-    assets = ['./'] + [n[:-5] if n.startswith('lessons/') else n for n in sorted(files) if n != '.nojekyll']
+    assets = ['./'] + [n[:-5] if n.startswith('lessons/') else n for n in sorted(files) if n != '.nojekyll' and n not in vids]
     files['sw.js'] = (SW % {'hash': digest, 'assets': json.dumps(['./' + a if a != './' else a for a in assets])}).encode('utf-8')
     for n, b in files.items():
         if not n.endswith('.png') and not n.endswith('.webp') and not n.endswith('.jpg'):

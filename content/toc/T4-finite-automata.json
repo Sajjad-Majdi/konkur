@@ -9,22 +9,6 @@
     "repeat": "۳ از ۶",
     "hours": 2
   },
-  "video": [
-    {
-      "id": "hOzc4BUIXRk",
-      "title": "Minimization of Deterministic Finite Automata (DFA)",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "6:10"
-    },
-    {
-      "id": "0XaGAkY09Wc",
-      "title": "Minimization of DFA (Example 1)",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "15:56"
-    }
-  ],
   "review": [
     {
       "type": "text",

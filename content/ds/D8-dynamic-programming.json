@@ -145,14 +145,5 @@
         "روش‌های دیگر: بسط از هر مرکز زمان $O(n^2)$ و حافظه $O(1)$؛ مناکر $O(n)$ که جدول پویا نیست"
       ]
     }
-  ],
-  "video": [
-    {
-      "id": "oNoILrFOx2k",
-      "title": "A Beginner's Guide to Dynamic Programming",
-      "channel": "Matt Guest",
-      "lang": "en",
-      "duration": "7:22"
-    }
   ]
 }

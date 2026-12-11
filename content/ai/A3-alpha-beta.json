@@ -9,22 +9,6 @@
     "repeat": "۳ از ۵",
     "hours": 1.5
   },
-  "video": [
-    {
-      "id": "PQBQQqimMVA",
-      "title": "Minimax & Alpha-Beta Pruning: How a Computer Plays Chess",
-      "channel": "Ludwig Explains",
-      "lang": "en",
-      "duration": "2:57"
-    },
-    {
-      "id": "5y2a0Zhgq0U",
-      "title": "Simple Explanation of the Minimax Algorithm with Tic-Tac-Toe",
-      "channel": "Science Buddies",
-      "lang": "en",
-      "duration": "4:17"
-    }
-  ],
   "review": [
     {
       "type": "text",

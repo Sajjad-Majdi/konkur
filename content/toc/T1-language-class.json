@@ -9,29 +9,6 @@
     "repeat": "۵ از ۶",
     "hours": 2
   },
-  "video": [
-    {
-      "id": "dikEDuepOtI",
-      "title": "Pumping Lemma (For Regular Languages)",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "8:08"
-    },
-    {
-      "id": "Ty9tpikilAo",
-      "title": "Pumping Lemma (For Regular Languages) | Example 1",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "14:16"
-    },
-    {
-      "id": "jRhqx1_KcCk",
-      "title": "Pumping Lemma (For Context Free Languages)",
-      "channel": "Neso Academy",
-      "lang": "en",
-      "duration": "8:06"
-    }
-  ],
   "review": [
     {
       "type": "text",
